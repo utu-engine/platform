@@ -35,31 +35,12 @@ jobs:
           grep -q 'utu-engine.example.com' /tmp/utu-https.yaml
           helm lint helm/utu-engine -f helm/examples/namespace-reader-values.yaml
           helm template utu-engine helm/utu-engine -n utu-engine -f helm/examples/namespace-reader-values.yaml > /tmp/utu-scoped.yaml
-          grep -q '^kind: Role
-        run: |
-          set -euo pipefail
-          if helm template utu-engine helm/utu-engine --set testingLab.enabled=true >/dev/null 2>&1; then
-            echo "Tool Testing Lab must not be configurable in production"
-            exit 1
-          fi
-          if helm template utu-engine helm/utu-engine --set internal.fullTechnicalAudit=true >/dev/null 2>&1; then
-            echo "Full Technical Audit must not be configurable in production"
-            exit 1
-          fi
- /tmp/utu-scoped.yaml
+          grep -q '^kind: Role$' /tmp/utu-scoped.yaml
           grep -q 'example-application' /tmp/utu-scoped.yaml
-          ! grep -q '^kind: ClusterRole
-        run: |
-          set -euo pipefail
-          if helm template utu-engine helm/utu-engine --set testingLab.enabled=true >/dev/null 2>&1; then
-            echo "Tool Testing Lab must not be configurable in production"
+          if grep -q '^kind: ClusterRole$' /tmp/utu-scoped.yaml; then
+            echo "Namespace-reader example must not grant ClusterRole access"
             exit 1
           fi
-          if helm template utu-engine helm/utu-engine --set internal.fullTechnicalAudit=true >/dev/null 2>&1; then
-            echo "Full Technical Audit must not be configurable in production"
-            exit 1
-          fi
- /tmp/utu-scoped.yaml
       - name: Reject hidden internal values
         run: |
           set -euo pipefail
