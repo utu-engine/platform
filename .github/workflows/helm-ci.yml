@@ -26,6 +26,40 @@ jobs:
           helm template utu-engine helm/utu-engine -n utu-engine > /tmp/utu.yaml
           grep -q 'ghcr.io/utu-engine/platform:1.0.0' /tmp/utu.yaml
           ! grep -E 'TOOL_TESTING_LAB_ENABLED|UTU_FULL_TECHNICAL_AUDIT' /tmp/utu.yaml
+      - name: Validate documented values overlays
+        run: |
+          set -euo pipefail
+          helm lint helm/utu-engine -f helm/examples/https-values.yaml
+          helm template utu-engine helm/utu-engine -n utu-engine -f helm/examples/https-values.yaml > /tmp/utu-https.yaml
+          grep -q 'kind: Ingress' /tmp/utu-https.yaml
+          grep -q 'utu-engine.example.com' /tmp/utu-https.yaml
+          helm lint helm/utu-engine -f helm/examples/namespace-reader-values.yaml
+          helm template utu-engine helm/utu-engine -n utu-engine -f helm/examples/namespace-reader-values.yaml > /tmp/utu-scoped.yaml
+          grep -q '^kind: Role
+        run: |
+          set -euo pipefail
+          if helm template utu-engine helm/utu-engine --set testingLab.enabled=true >/dev/null 2>&1; then
+            echo "Tool Testing Lab must not be configurable in production"
+            exit 1
+          fi
+          if helm template utu-engine helm/utu-engine --set internal.fullTechnicalAudit=true >/dev/null 2>&1; then
+            echo "Full Technical Audit must not be configurable in production"
+            exit 1
+          fi
+ /tmp/utu-scoped.yaml
+          grep -q 'example-application' /tmp/utu-scoped.yaml
+          ! grep -q '^kind: ClusterRole
+        run: |
+          set -euo pipefail
+          if helm template utu-engine helm/utu-engine --set testingLab.enabled=true >/dev/null 2>&1; then
+            echo "Tool Testing Lab must not be configurable in production"
+            exit 1
+          fi
+          if helm template utu-engine helm/utu-engine --set internal.fullTechnicalAudit=true >/dev/null 2>&1; then
+            echo "Full Technical Audit must not be configurable in production"
+            exit 1
+          fi
+ /tmp/utu-scoped.yaml
       - name: Reject hidden internal values
         run: |
           set -euo pipefail
