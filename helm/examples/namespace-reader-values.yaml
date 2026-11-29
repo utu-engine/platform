@@ -1,0 +1,16 @@
+# Example for a new installation using the in-cluster Kubernetes Connection.
+# Replace with exact existing namespaces. Optional cluster reads are disabled.
+# Review a migration from cluster-scoped RBAC separately before upgrading.
+rbac:
+  create: true
+  readerScope: namespaces
+  readerNamespaces:
+    - example-application
+  clusterDiagnosticsRead: false
+  csiStorageRead: false
+  gatewayApiRead: false
+  kedaRead: false
+  clusterHealthNonResourceRead: false
+networkDeepProbe:
+  enabled: false
+  namespaces: []
