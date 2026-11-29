@@ -36,6 +36,8 @@ See the [provider catalogue](https://docs.utu-engine.com/connections/providers),
 
 - **Website:** [utu-engine.com](https://utu-engine.com/)
 - **Documentation:** [docs.utu-engine.com](https://docs.utu-engine.com/)
+- **Product facts:** [product.json](https://utu-engine.com/product.json)
+- **Changes:** [CHANGELOG.md](CHANGELOG.md) · [Release notes](RELEASE_NOTES.md)
 
 ## Distribution and installation
 
@@ -69,6 +71,10 @@ helm upgrade --install utu-engine oci://ghcr.io/utu-engine/charts/utu-engine \
 
 The chart is configured for `ghcr.io/utu-engine/platform:1.0.0` with
 `IfNotPresent`, not a floating `main` or `latest` image.
+
+## Configuration examples
+
+See [Helm values overlays](helm/examples/README.md) for HTTPS Ingress and namespace-scoped diagnostic RBAC. Examples are illustrative; adapt and validate them before deployment.
 
 ## Security and operation
 
