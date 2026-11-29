@@ -4,7 +4,7 @@
 
 Light up your app. Find the root.
 
-UTU Engine helps SRE, DevOps and application support engineers investigate production incidents using existing telemetry and scoped diagnostic tools. It correlates metrics, logs, traces, Kubernetes and PostgreSQL evidence, and follows configured application dependencies where permitted. Engineers review the evidence and validate AI-generated findings.
+UTU Engine helps SRE, DevOps and application support engineers investigate production incidents using existing telemetry and scoped diagnostic tools. It correlates metrics, logs, traces and diagnostic evidence across observability, Kubernetes, databases, messaging systems, caches, hosts, deployment history and other supported sources, and follows configured application dependencies where permitted. Engineers review the evidence and validate AI-generated findings.
 
 ## Why UTU Engine?
 
@@ -16,6 +16,21 @@ UTU Engine helps SRE, DevOps and application support engineers investigate produ
 
 This repository provides the Helm chart, installation instructions and versioned
 release information. It does not host the UTU Engine application source code.
+
+## Diagnostic coverage
+
+Examples of documented provider families (not an exhaustive list):
+
+| Evidence family | Example providers |
+| --- | --- |
+| Metrics | Prometheus, VictoriaMetrics, Grafana Mimir |
+| Logs, traces and audit | Elasticsearch, OpenSearch, Elastic APM, Grafana Loki/Tempo, VictoriaLogs/VictoriaTraces |
+| Infrastructure and hosts | Kubernetes, Linux, Windows |
+| Databases | PostgreSQL |
+| Messaging and caches | Kafka, RabbitMQ, Redis/Valkey |
+| Change and deployment metadata | GitHub, GitLab, Argo CD |
+
+See the [provider catalogue](https://docs.utu-engine.com/connections/providers), [diagnostic Tools](https://docs.utu-engine.com/tools/overview) and [backend compatibility](https://docs.utu-engine.com/connections/versions) for release-specific availability and scope.
 
 ## Official links
 
