@@ -1,0 +1,19 @@
+# Example only. Replace hostname, ingress class and TLS Secret with real values.
+# An existing ingress controller, DNS and trusted TLS certificate are required.
+runtime:
+  publicBaseUrl: https://utu-engine.example.com
+auth:
+  enabled: true
+  cookieSecure: true
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: utu-engine.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: utu-engine-example-tls
+      hosts:
+        - utu-engine.example.com
