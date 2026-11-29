@@ -1,7 +1,18 @@
 # UTU Engine
 
-Official distribution repository for **UTU Engine**, an application-centric
-incident investigation platform.
+**Free self-hosted, AI-powered, application-centric incident investigation platform** for production troubleshooting and root cause analysis (RCA).
+
+Light up your app. Find the root.
+
+UTU Engine helps SRE, DevOps and application support engineers investigate production incidents using existing telemetry and scoped diagnostic tools. It correlates metrics, logs, traces, Kubernetes and PostgreSQL evidence, and follows configured application dependencies where permitted. Engineers review the evidence and validate AI-generated findings.
+
+## Why UTU Engine?
+
+- **Application context:** investigate a specific application and its declared dependencies rather than treating every signal as an isolated alert.
+- **AI-assisted diagnostics:** the LLM selects permitted operations; the backend executes them within configured access boundaries.
+- **Self-hosted:** deploy using Kubernetes and Helm; configure your own LLM provider and credentials (BYOK where required).
+- **Free proprietary license:** no license fee for authorized personal and internal business use. Infrastructure and LLM provider charges are separate. UTU Engine is not open source.
+- **Complementary to observability:** use your existing monitoring systems, not a replacement for them or a full incident management platform.
 
 This repository provides the Helm chart, installation instructions and versioned
 release information. It does not host the UTU Engine application source code.
@@ -11,15 +22,12 @@ release information. It does not host the UTU Engine application source code.
 - **Website:** [utu-engine.com](https://utu-engine.com/)
 - **Documentation:** [docs.utu-engine.com](https://docs.utu-engine.com/)
 
-## Release status
+## Distribution and installation
 
 The `1.0.0` Helm chart is available in the repository under
-[`helm/utu-engine`](helm/utu-engine). A public production image and OCI Helm
-release are **not yet confirmed published**. Check
-[Releases](https://github.com/utu-engine/platform/releases) before using
-the registry commands below.
+[`helm/utu-engine`](helm/utu-engine). Check the [installation guide](https://docs.utu-engine.com/getting-started/installation) and [Releases](https://github.com/utu-engine/platform/releases) for version-specific instructions. Verify registry availability before installing a pinned image or OCI chart; the chart source alone does not establish registry availability.
 
-| Artifact | Planned stable reference |
+| Artifact | Version-pinned reference |
 | --- | --- |
 | Docker image | `ghcr.io/utu-engine/platform:1.0.0` |
 | Latest stable alias | `ghcr.io/utu-engine/platform:latest` |
@@ -37,8 +45,7 @@ helm lint helm/utu-engine
 helm template utu-engine helm/utu-engine --namespace utu-engine
 ```
 
-After the official production image and OCI chart are available, the intended
-installation command is:
+If the matching image and OCI chart are available, install with:
 
 ```bash
 helm upgrade --install utu-engine oci://ghcr.io/utu-engine/charts/utu-engine \
@@ -60,6 +67,19 @@ across upgrades. Review RBAC, ingress TLS, egress and backups before production
 installation. This chart does not automatically migrate existing Helm releases
 with different names.
 
+## Technical resources
+
+- [Investigation workflow](https://docs.utu-engine.com/investigations/overview)
+- [Connections and supported providers](https://docs.utu-engine.com/connections/overview)
+- [Diagnostic tools](https://docs.utu-engine.com/tools/overview)
+- [Cross-Application investigations](https://docs.utu-engine.com/investigations/cross-app)
+- [Security and operational considerations](https://docs.utu-engine.com/administration/security)
+- [Pricing and license boundaries](https://utu-engine.com/pricing/)
+
+## Feedback and support
+
+Report reproducible bugs or request integrations through [GitHub Issues](https://github.com/utu-engine/platform/issues). Do not include credentials, private endpoints, customer data or unredacted investigation evidence. For security vulnerabilities use security@utu-engine.com privately; for other questions use support@utu-engine.com.
+
 ## Release policy
 
 Production versions are published as deliberately selected, verified SemVer
@@ -68,6 +88,6 @@ overwritten.
 
 ## License
 
-UTU Engine is proprietary. The current End User License Agreement is **EULA Version 1.0**: see [LICENSE](LICENSE). Third-party components retain their respective licenses;
+UTU Engine is proprietary freeware for authorized personal and internal business use. See the [LICENSE](LICENSE) distributed in this repository and the [official license page](https://utu-engine.com/license/) for the applicable terms; review the license accompanying your installed release. Redistribution and third-party-facing commercialization are restricted. Third-party components retain their respective licenses;
 see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the initial public
 inventory and third-party attribution information.
