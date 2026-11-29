@@ -26,6 +26,21 @@ jobs:
           helm template utu-engine helm/utu-engine -n utu-engine > /tmp/utu.yaml
           grep -q 'ghcr.io/utu-engine/platform:1.0.0' /tmp/utu.yaml
           ! grep -E 'TOOL_TESTING_LAB_ENABLED|UTU_FULL_TECHNICAL_AUDIT' /tmp/utu.yaml
+      - name: Validate documented values overlays
+        run: |
+          set -euo pipefail
+          helm lint helm/utu-engine -f helm/examples/https-values.yaml
+          helm template utu-engine helm/utu-engine -n utu-engine -f helm/examples/https-values.yaml > /tmp/utu-https.yaml
+          grep -q 'kind: Ingress' /tmp/utu-https.yaml
+          grep -q 'utu-engine.example.com' /tmp/utu-https.yaml
+          helm lint helm/utu-engine -f helm/examples/namespace-reader-values.yaml
+          helm template utu-engine helm/utu-engine -n utu-engine -f helm/examples/namespace-reader-values.yaml > /tmp/utu-scoped.yaml
+          grep -q '^kind: Role$' /tmp/utu-scoped.yaml
+          grep -q 'example-application' /tmp/utu-scoped.yaml
+          if grep -q '^kind: ClusterRole$' /tmp/utu-scoped.yaml; then
+            echo "Namespace-reader example must not grant ClusterRole access"
+            exit 1
+          fi
       - name: Reject hidden internal values
         run: |
           set -euo pipefail
