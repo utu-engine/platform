@@ -36,6 +36,7 @@ See the [provider catalogue](https://docs.utu-engine.com/connections/providers),
 
 - **Website:** [utu-engine.com](https://utu-engine.com/)
 - **Documentation:** [docs.utu-engine.com](https://docs.utu-engine.com/)
+- **Community:** [Join the official UTU Engine Discord](https://discord.gg/FBjQnTGqDX)
 - **Product facts:** [product.json](https://utu-engine.com/product.json)
 - **Changes:** [CHANGELOG.md](CHANGELOG.md) · [Release notes](RELEASE_NOTES.md)
 
@@ -98,6 +99,8 @@ with different names.
 - [Pricing and license boundaries](https://utu-engine.com/pricing/)
 
 ## Feedback and support
+
+Join the [UTU Engine Discord community](https://discord.gg/FBjQnTGqDX) for technical discussions, community support, feature suggestions and product announcements. Community support is provided on a best-effort basis.
 
 Report reproducible bugs or request integrations through [GitHub Issues](https://github.com/utu-engine/platform/issues). Do not include credentials, private endpoints, customer data or unredacted investigation evidence. For security vulnerabilities use security@utu-engine.com privately; for other questions use support@utu-engine.com.
 
