@@ -1,0 +1,50 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "name": "elkjs",
+      "version": "0.12.2",
+      "purl": "pkg:npm/elkjs@0.12.2",
+      "licenses": [
+        {
+          "expression": "EPL-2.0 OR GPL-3.0-or-later"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/kieler/elkjs/tree/4ef2a1def157aab8a5ba6ae0807f888c982f8f7d"
+        },
+        {
+          "type": "other",
+          "url": "https://github.com/eclipse-elk/elk/tree/cd287dc28adc79628ebaaee93d4e47b9e54f4622"
+        }
+      ],
+      "properties": [
+        {
+          "name": "utu:distribution-review",
+          "value": "pending"
+        },
+        {
+          "name": "utu:license-selected",
+          "value": "EPL-2.0"
+        },
+        {
+          "name": "utu:sha256:elk-api.js",
+          "value": "ccca46175c05bbd280b5de6c9853103711e52c666a101f145b717e345363e24d"
+        },
+        {
+          "name": "utu:sha256:elk-worker.min.js",
+          "value": "217396b27499391bf3a44890a9c54946ce9e1449fec5c2e195ad1df7f8aa7443"
+        },
+        {
+          "name": "utu:sha256:LICENSE.md",
+          "value": "637e81f4a1b6b4079535c499fca05e238cf7605c1ff5b76d60d7da7ce96700c9"
+        }
+      ]
+    }
+  ]
+}

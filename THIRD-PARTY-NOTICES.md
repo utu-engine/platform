@@ -43,3 +43,7 @@ For notices pertaining to dependencies that customers install or configure indep
 All third-party components remain the property of their respective copyright holders and contributors. Their inclusion does not imply endorsement of UTU Engine.
 
 For a correction to this inventory or a third-party licensing question, contact **support@utu-engine.com**.
+
+## Upcoming topology layout component — candidate only
+
+ELK.js 0.12.2 is being prepared for a future UTU Engine release under EPL-2.0. See the [candidate source and license record](third-party/elkjs/0.12.2/SOURCE-NOTICE.md). This does not change the existing v1.0.0 release inventory. External distribution remains gated on embedded-dependency, source and final-image review.
