@@ -56,3 +56,5 @@ The [resolved ELK.js source supplement](https://github.com/utu-engine/platform/r
 The [GWT runtime source supplement](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-gwt-runtime-sources) supplies compiler intrinsic/runtime Java sources identified from the candidate worker's symbol map.
 
 [PostgreSQL 18.7 Alpine candidate source archive set](https://github.com/utu-engine/platform/releases/tag/third-party-postgresql-18.7-alpine-source-reference) is published. The [archive manifest](postgresql/18.7-alpine/source-archive-manifest.json) records five source-only archives with exact SHA-256 and lengths; no image has been published.
+
+[Ubuntu 26.04 internal runtime candidate source inventory](ubuntu/26.04/README.md) records 87 source-package versions, identical on both inspected architectures. Final release-specific source delivery remains under review.
