@@ -11,3 +11,5 @@ Source and licensing inquiries: support@utu-engine.com.
 ## Source archive and dependency correction
 
 [Source-only candidate archive](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-reproducible-candidate-sources), SHA-256 `b88437d0c6a53a2e6f55d6fdf5680ff28a8476928e926684f28f65f46d57959a`. See [resolved dependency evidence](RESOLVED-DEPENDENCIES.md): Guava 33.3.0-jre requires additional matching source materials. The archive is not approved corresponding-source delivery.
+
+The required [resolved source supplement](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-resolved-source-supplement) is now published; see its exact checksum and evidence in [RESOLVED-DEPENDENCIES.md](RESOLVED-DEPENDENCIES.md). Final source completeness review remains pending.

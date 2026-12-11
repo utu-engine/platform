@@ -50,3 +50,5 @@ See [the candidate PostgreSQL source references](postgresql/18.7-alpine/SOURCE-R
 See the [candidate build qualification and source transformation](elkjs/0.12.2/reproducible-candidate/README.md). This is not a completed corresponding-source offer or approval to distribute the candidate.
 
 The [reproducible candidate source archive](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-reproducible-candidate-sources) is published. See the [resolved dependency correction](elkjs/0.12.2/reproducible-candidate/RESOLVED-DEPENDENCIES.md) before relying on the candidate sources. Distribution remains pending.
+
+The [resolved ELK.js source supplement](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-resolved-source-supplement) includes the matching Guava 33.3.0-jre and generator 0.12.0 sources. It supplements, rather than replaces, the previous source archive.
