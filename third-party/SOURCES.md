@@ -44,3 +44,7 @@ No proprietary UTU Engine application source is hosted here.
 ### PostgreSQL 18.7 Alpine candidate
 
 See [the candidate PostgreSQL source references](postgresql/18.7-alpine/SOURCE-REFERENCES.md) for pinned PostgreSQL, gosu, Go and Alpine package revisions. This is a reference for an image under qualification, not a published image or a complete corresponding-source offer.
+
+### ELK.js reproducible build candidate
+
+See the [candidate build qualification and source transformation](elkjs/0.12.2/reproducible-candidate/README.md). This is not a completed corresponding-source offer or approval to distribute the candidate.

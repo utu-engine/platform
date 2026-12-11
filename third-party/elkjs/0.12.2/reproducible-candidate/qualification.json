@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "qualified_build_pending_distribution_review",
+  "upstream": {
+    "elkjs": "4ef2a1def157aab8a5ba6ae0807f888c982f8f7d",
+    "java_elk": "cd287dc28adc79628ebaaee93d4e47b9e54f4622"
+  },
+  "toolchain": {
+    "gradle": "8.10",
+    "gradle_zip_sha256": "5b9c5eb3f9fc2c94abaea57d90bd78747ca117ddbbf96c859d3741181a12bf2a",
+    "java": "Temurin-17.0.21.1+2",
+    "node": "22.23.5",
+    "npm": "10.9.9",
+    "melk_candidate": "0.12.0"
+  },
+  "independent_builds": 2,
+  "generated_source_files": 719,
+  "checks": {
+    "upstream_tests": "passed",
+    "topology": "passed",
+    "chromium": "passed",
+    "webkit": "passed",
+    "generated_source_content": "identical",
+    "output_content": "identical"
+  },
+  "files": [
+    {
+      "name": "build.patch",
+      "sha256": "d2f91272b1927f8cd4dfde2dc67e97794601e89e203469d51cdef80d66f30517"
+    },
+    {
+      "name": "java-adapter.patch",
+      "sha256": "e170b8b3ad8d7b0b317222b7852b5a1433d3d96f6cecde8f5526bc0088918bce"
+    },
+    {
+      "name": "gradle.lockfile",
+      "sha256": "f271113cfaf4a4a10cf51fec6a73839c0741727081419bf153989332dffb6837"
+    },
+    {
+      "name": "verification-metadata.xml",
+      "sha256": "44684616b96c5e63f383f768332eb8146a74e2624c8e8b63301749660edb7462"
+    },
+    {
+      "name": "package-lock.json",
+      "sha256": "6d9e9d46e772855a48650d723af7715019178c0d2211cf6ef0de3173f0e48fef"
+    },
+    {
+      "name": "elk-api.js",
+      "bytes": 9782,
+      "sha256": "ccca46175c05bbd280b5de6c9853103711e52c666a101f145b717e345363e24d"
+    },
+    {
+      "name": "elk-worker.min.js",
+      "bytes": 1634746,
+      "sha256": "2000d1e7ca8c234a561a888d917aa6667857655177a8b3ec42672a5ac5aa4ca3"
+    }
+  ]
+}
