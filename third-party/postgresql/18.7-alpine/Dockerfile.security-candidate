@@ -1,0 +1,34 @@
+# Experimental security-audit candidate. Do not publish or deploy without review.
+# Both image arguments are resolved to registry digests by the audit runner.
+ARG GO_IMAGE
+ARG PG_IMAGE
+FROM ${GO_IMAGE} AS builder
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local
+ARG GOSU_COMMIT=29b939aa5bd4dc588af765b8248f6e39150d2565
+WORKDIR /src/gosu
+RUN set -eux; \
+    test "$(go env GOVERSION)" = go1.27.5; \
+    git init; \
+    git remote add origin https://github.com/tianon/gosu.git; \
+    git fetch --depth 1 origin "$GOSU_COMMIT"; \
+    git checkout --detach FETCH_HEAD; \
+    test "$(git rev-parse HEAD)" = "$GOSU_COMMIT"; \
+    go mod download; \
+    go mod verify; \
+    go test -mod=readonly ./...; \
+    git diff --exit-code -- go.mod go.sum; \
+    mkdir -p /out; \
+    go build -mod=readonly -trimpath -buildvcs=true -ldflags '-d -w' -o /out/gosu .; \
+    go version -m /out/gosu > /out/gosu-build-info.txt; \
+    cat /out/gosu-build-info.txt; \
+    cp LICENSE /out/gosu-LICENSE; \
+    cp go.mod go.sum /out/; \
+    sha256sum /out/gosu
+
+FROM ${PG_IMAGE}
+# Preserve the official entrypoint, user IDs, PostgreSQL version and libraries.
+COPY --from=builder --chmod=0755 /out/gosu /usr/local/bin/gosu
+COPY --from=builder /out/gosu-LICENSE /usr/local/share/licenses/gosu/LICENSE
+COPY --from=builder /out/gosu-build-info.txt /usr/local/share/licenses/gosu/build-info.txt
+COPY --from=builder /out/go.mod /out/go.sum /usr/local/share/licenses/gosu/
+RUN set -eux; gosu --version; test "$(gosu postgres id -u)" = "$(id -u postgres)"; test "$(id -u postgres)" != 0
