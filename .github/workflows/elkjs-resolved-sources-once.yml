@@ -1,0 +1,104 @@
+name: One-time exact resolved ELK candidate source supplement
+on:
+  push:
+    branches: [docs/elkjs-resolved-sources-20261211]
+    paths: [.github/workflows/elkjs-resolved-sources-once.yml]
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'utu-engine/platform' && github.event.head_commit.message == 'Collect exact resolved ELK candidate source supplement once'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Verify exact Maven binaries and acquire matching source jars
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/supplement"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, urllib.request, urllib.parse, zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"supplement"
+          coords=[
+            ("com.google.guava","guava","33.3.0-jre","dfadc3bce3101eff1452aae47d7c833fee443b47bdf9ef13311b6c7cab663ddf","worker"),
+            ("com.google.guava","guava-gwt","33.3.0-jre","607038ed4f118a47f27ad1f0354ae2f31dc3eb807266f15b886bd57684a270ad","worker"),
+            ("org.eclipse.elk","org.eclipse.elk.core.meta","0.12.0","d95bed5b7d05569bb17bd2ad8d857879ad1033e9db9e31cdd1ccd69abfe04f8f","build_input"),
+            ("org.eclipse.elk","org.eclipse.elk.graph","0.12.0","44b0263d6206ab9c2d6a96e8db596a89c934f1223fabd2f209ada1b7300222eb","build_input"),
+          ]
+          def get(url):
+              with urllib.request.urlopen(url,timeout=90) as r:
+                  if urllib.parse.urlsplit(r.geturl()).hostname!="repo.maven.apache.org":
+                      raise ValueError("Unexpected redirect")
+                  b=r.read(40_000_001)
+              if len(b)>40_000_000: raise ValueError("Source too large")
+              return b
+          records=[]
+          for group,name,version,binary_hash,role in coords:
+              stem=f"{name}-{version}"
+              base="https://repo.maven.apache.org/maven2/"+group.replace(".","/")+"/"+name+"/"+version+"/"
+              jar=get(base+stem+".jar")
+              if hashlib.sha256(jar).hexdigest()!=binary_hash:
+                  raise ValueError("Locked binary mismatch: "+stem)
+              folder=root/stem
+              folder.mkdir()
+              files=[]
+              for suffix in ("-sources.jar",".pom"):
+                  url=base+stem+suffix
+                  data=get(url)
+                  (folder/(stem+suffix)).write_bytes(data)
+                  files.append({"file":stem+suffix,"url":url,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
+              with zipfile.ZipFile(folder/(stem+"-sources.jar")) as z:
+                  if not any(x.endswith(".java") for x in z.namelist()):
+                      raise ValueError("Source jar has no Java source: "+stem)
+                  source_names=set(z.namelist())
+              import io
+              with zipfile.ZipFile(io.BytesIO(jar)) as z:
+                  for item in z.namelist():
+                      if item.upper().startswith("META-INF/") and pathlib.PurePosixPath(item).name.upper().startswith(("LICENSE","NOTICE","COPYING","DEPENDENCIES")) and not item.endswith("/"):
+                          dest=folder/("binary-notice-"+pathlib.PurePosixPath(item).name)
+                          data=z.read(item)
+                          if dest.exists() and dest.read_bytes()!=data: raise ValueError("Duplicate conflicting notice")
+                          dest.write_bytes(data)
+                  binary_java={n for n in z.namelist() if n.endswith(".java")}
+                  overlap=binary_java & source_names
+                  with zipfile.ZipFile(folder/(stem+"-sources.jar")) as sources:
+                      matches=sum(z.read(n)==sources.read(n) for n in overlap)
+              records.append({"coordinate":f"{group}:{name}:{version}","role":role,"binary_sha256":binary_hash,"files":files,"binary_java_entries":len(binary_java),"matching_source_paths":len(overlap),"identical_overlapping_source_bytes":matches})
+              print(json.dumps(records[-1]))
+          (root/"resolved-source-manifest.json").write_text(json.dumps({"schema":1,"status":"candidate_source_supplement_pending_review","records":records},indent=2)+"\n")
+          (root/"README.md").write_text("Source-only supplement for the reproducible ELK.js 0.12.2 candidate. Exact resolved Guava 33.3.0-jre and MELK-related 0.12.0 build inputs. Binary inputs verified against the prior build lock; matching Maven source and POM artifacts preserved with original notices. Not a product release or legal approval. No proprietary UTU source.\n")
+          PY
+          cd "$RUNNER_TEMP/supplement"
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/supplement.sha256"
+          cp "$RUNNER_TEMP/supplement.sha256" SHA256SUMS
+          sha256sum -c SHA256SUMS
+          mkdir -p "$RUNNER_TEMP/package"
+          tar -czf "$RUNNER_TEMP/package/utu-elkjs-0.12.2-resolved-source-supplement.tar.gz" .
+          cd "$RUNNER_TEMP/package"
+          sha256sum utu-elkjs-0.12.2-resolved-source-supplement.tar.gz > utu-elkjs-0.12.2-resolved-source-supplement.tar.gz.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: elk-resolved-source-supplement
+          path: ${{ runner.temp }}/package/
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: collect
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Publish source supplement only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = utu-engine/platform
+          mkdir package
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name elk-resolved-source-supplement --dir package
+          cd package
+          sha256sum -c utu-elkjs-0.12.2-resolved-source-supplement.tar.gz.sha256
+          tag=third-party-elkjs-0.12.2-resolved-source-supplement
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 1; fi
+          if gh api "/repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then exit 1; fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target e91f9a9e1eb6ef2be1ff9d655f7e4d18dfd96c36 --prerelease --latest=false --title "ELK.js 0.12.2 resolved source supplement" --notes "Source-only candidate supplement with resolved Guava 33.3.0-jre and MELK-related build source inputs. Not a product release or complete distribution approval." utu-elkjs-0.12.2-resolved-source-supplement.tar.gz utu-elkjs-0.12.2-resolved-source-supplement.tar.gz.sha256
