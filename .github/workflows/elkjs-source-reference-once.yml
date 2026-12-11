@@ -1,0 +1,110 @@
+name: One-time public ELK.js upstream source reference archive
+on:
+  push:
+    branches:
+      - docs/elkjs-source-reference-package-20261211
+    paths:
+      - .github/workflows/elkjs-source-reference-once.yml
+permissions:
+  contents: read
+jobs:
+  publish-source-reference:
+    if: github.repository == 'utu-engine/platform' && github.ref == 'refs/heads/docs/elkjs-source-reference-package-20261211' && github.event.head_commit.message == 'publish verified upstream source reference package only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      SOURCE_TAG: third-party-elkjs-0.12.2-sources
+      DOCS_SHA: 7b85f8cc87f3d9173f9093872826f4e3379c344c
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: 7b85f8cc87f3d9173f9093872826f4e3379c344c
+      - name: Assemble original verified public upstream sources only
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/elk-source-reference/components" "$RUNNER_TEMP/elk-source-reference/upstream"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,urllib.request,urllib.parse
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"elk-source-reference"
+          m=json.loads(pathlib.Path("third-party/elkjs/0.12.2/component-sources.json").read_text())
+          if m["schema"]!=1 or m["status"]!="pending_review" or len(m["components"])!=11:
+              raise SystemExit("Unexpected public source manifest")
+          for c in m["components"]:
+              url=urllib.parse.urlsplit(c["url"])
+              if url.scheme!="https" or url.netloc not in {"repo.maven.apache.org","registry.npmjs.org"}:
+                  raise SystemExit("Unapproved source host")
+              if pathlib.Path(c["file"]).name!=c["file"] or c["bytes"]>20_000_000:
+                  raise SystemExit("Invalid source record")
+              with urllib.request.urlopen(c["url"],timeout=60) as r:
+                  if urllib.parse.urlsplit(r.geturl()).netloc!=url.netloc: raise SystemExit("Unexpected redirect")
+                  data=r.read(c["bytes"]+1)
+              if len(data)!=c["bytes"] or hashlib.sha256(data).hexdigest()!=c["sha256"]:
+                  raise SystemExit("Source checksum mismatch: "+c["component"])
+              target=p/"components"/c["component"]/c["file"]
+              target.parent.mkdir()
+              target.write_bytes(data)
+              print("Verified public upstream archive:",c["component"])
+          PY
+          root="$RUNNER_TEMP/elk-source-reference"
+          git init "$RUNNER_TEMP/elkjs"
+          git -C "$RUNNER_TEMP/elkjs" fetch --depth 1 https://github.com/kieler/elkjs.git 4ef2a1def157aab8a5ba6ae0807f888c982f8f7d
+          git -C "$RUNNER_TEMP/elkjs" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/elkjs" rev-parse HEAD)" = 4ef2a1def157aab8a5ba6ae0807f888c982f8f7d
+          # Preserve source/build files, not the as-yet-unqualified prebuilt lib.
+          mapfile -t source_paths < <(git -C "$RUNNER_TEMP/elkjs" ls-tree --name-only HEAD | grep -vx lib)
+          git -C "$RUNNER_TEMP/elkjs" archive --format=tar.gz -o "$root/upstream/elkjs-source-without-generated-lib.tar.gz" HEAD -- "${source_paths[@]}"
+          git init "$RUNNER_TEMP/java-elk"
+          git -C "$RUNNER_TEMP/java-elk" fetch --depth 1 https://github.com/eclipse-elk/elk.git cd287dc28adc79628ebaaee93d4e47b9e54f4622
+          git -C "$RUNNER_TEMP/java-elk" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/java-elk" rev-parse HEAD)" = cd287dc28adc79628ebaaee93d4e47b9e54f4622
+          git -C "$RUNNER_TEMP/java-elk" archive --format=tar.gz -o "$root/upstream/java-elk-source.tar.gz" HEAD
+          cp -r LICENSES "$root/"
+          cp third-party/elkjs/0.12.2/{component-sources.json,SOURCE-NOTICE.md,UPSTREAM-LICENSE-EVIDENCE.md} "$root/"
+          cat > "$root/README.md" <<'EOF'
+          # ELK.js 0.12.2 upstream source reference archive
+
+          This is a source-only reference package of public third-party upstream materials.
+          It is not a UTU Engine product release, a complete corresponding-source offer,
+          or approval to distribute the candidate generated worker.
+
+          ELK.js revision 4ef2a1def157aab8a5ba6ae0807f888c982f8f7d; generated lib directory omitted.
+          Java ELK revision cd287dc28adc79628ebaaee93d4e47b9e54f4622.
+          Eleven upstream source packages are preserved byte-for-byte with original notices.
+          Upstream component licenses apply; retain original file-level terms.
+          Exact historical MELK snapshot and generated-code correspondence remain under review.
+          No proprietary UTU Engine application source is included.
+
+          Source and licensing inquiries: support@utu-engine.com.
+          EOF
+          (
+            cd "$root"
+            find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/source-payload.sha256"
+            cp "$RUNNER_TEMP/source-payload.sha256" SHA256SUMS
+            sha256sum -c SHA256SUMS
+            tar -czf "$RUNNER_TEMP/utu-elkjs-0.12.2-upstream-source-reference.tar.gz" .
+          )
+          cd "$RUNNER_TEMP"
+          sha256sum utu-elkjs-0.12.2-upstream-source-reference.tar.gz > utu-elkjs-0.12.2-upstream-source-reference.tar.gz.sha256
+          sha256sum -c utu-elkjs-0.12.2-upstream-source-reference.tar.gz.sha256
+      - name: Publish source-only reference without changing product release tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = utu-engine/platform
+          if gh release view "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Source reference release already exists; refusing overwrite"; exit 1
+          fi
+          if gh api "/repos/$GITHUB_REPOSITORY/git/ref/tags/$SOURCE_TAG" >/dev/null 2>&1; then
+            echo "::error::Source reference tag already exists; refusing overwrite"; exit 1
+          fi
+          gh release create "$SOURCE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --target "$DOCS_SHA" --prerelease --latest=false \
+            --title "ELK.js 0.12.2 — upstream source reference (not a product release)" \
+            --notes "Public upstream source and notice reference package only. Not a UTU Engine release, not a complete corresponding-source offer, and not approval to distribute the candidate. See third-party/SOURCES.md. The v1.0.0 product release and tags are unchanged." \
+            "$RUNNER_TEMP/utu-elkjs-0.12.2-upstream-source-reference.tar.gz" \
+            "$RUNNER_TEMP/utu-elkjs-0.12.2-upstream-source-reference.tar.gz.sha256"
+          echo "Source-only reference publication: PASS"
