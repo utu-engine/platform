@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "status": "candidate_reference_pending_review",
+  "records": [
+    {
+      "origin": "alpine-base",
+      "version": "3.25.0-r0",
+      "aports_commit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/9ab452d70bdd82da9bb573e02c95d5ef0ba45892"
+    },
+    {
+      "origin": "alpine-baselayout",
+      "version": "3.8.0-r0",
+      "aports_commit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "origin": "alpine-keys",
+      "version": "2.6-r0",
+      "aports_commit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/b9f23becced4d7b3ccc0fa0f28530243ccd314a0"
+    },
+    {
+      "origin": "apk-tools",
+      "version": "3.0.11-r0",
+      "aports_commit": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/2352a603e541c6c9f08c6099c8c101178779fb7d"
+    },
+    {
+      "origin": "bash",
+      "version": "5.3.9-r2",
+      "aports_commit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/052899da729dfcd14a202ddd63e5d5cc5e2fb533"
+    },
+    {
+      "origin": "brotli",
+      "version": "1.2.1-r0",
+      "aports_commit": "0555dfaca900c89acfda49a7dd7decc547dcd6a6",
+      "architectures": [
+        "amd64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/0555dfaca900c89acfda49a7dd7decc547dcd6a6"
+    },
+    {
+      "origin": "brotli",
+      "version": "1.2.1-r0",
+      "aports_commit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "architectures": [
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/e3aa9d35acbcb4c1f595629ed44299f586ccca59"
+    },
+    {
+      "origin": "busybox",
+      "version": "1.38.0-r9",
+      "aports_commit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/670c4c332e98ff2e88db95867c088c82161d1cf5"
+    },
+    {
+      "origin": "c-ares",
+      "version": "1.34.9-r0",
+      "aports_commit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/863067b6a03960f8a8c52f4b8f668f71601ea706"
+    },
+    {
+      "origin": "ca-certificates",
+      "version": "20261020-r0",
+      "aports_commit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/1c5642bff0a86736a8ae3a78f13977867add64ff"
+    },
+    {
+      "origin": "curl",
+      "version": "8.23.0-r0",
+      "aports_commit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/b92ab102bb2a752ea3f69911889ebd462b801121"
+    },
+    {
+      "origin": "cyrus-sasl",
+      "version": "2.1.28-r9",
+      "aports_commit": "fac808c0fddf93e8980ec1f55972e6f69b78ba6f",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/fac808c0fddf93e8980ec1f55972e6f69b78ba6f"
+    },
+    {
+      "origin": "e2fsprogs",
+      "version": "1.47.4-r0",
+      "aports_commit": "8683a6972cb245fbbdb535dad6435a9930bb9374",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/8683a6972cb245fbbdb535dad6435a9930bb9374"
+    },
+    {
+      "origin": "gcc",
+      "version": "15.2.0-r9",
+      "aports_commit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "origin": "gdbm",
+      "version": "1.26-r0",
+      "aports_commit": "1ea03990396db618edfcc8a9a0bc6b72662bac8f",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/1ea03990396db618edfcc8a9a0bc6b72662bac8f"
+    },
+    {
+      "origin": "icu",
+      "version": "78.3-r0",
+      "aports_commit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/272562d96b1c5b44645b90b79985b1e9530fa1e3"
+    },
+    {
+      "origin": "keyutils",
+      "version": "1.6.3-r4",
+      "aports_commit": "8bac74716d06c84627ab02d101fd9d2bafd0a34c",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/8bac74716d06c84627ab02d101fd9d2bafd0a34c"
+    },
+    {
+      "origin": "krb5",
+      "version": "1.22.3-r0",
+      "aports_commit": "24f3be722639c1361bc59a3bbb23b21bab92e216",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/24f3be722639c1361bc59a3bbb23b21bab92e216"
+    },
+    {
+      "origin": "krb5-conf",
+      "version": "1.0-r2",
+      "aports_commit": "1e61e67f5ea9737205367af45a06991fb26075b0",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/1e61e67f5ea9737205367af45a06991fb26075b0"
+    },
+    {
+      "origin": "libedit",
+      "version": "20260512.3.1-r0",
+      "aports_commit": "64eafb25d375638d91df992d3603256ff8df52e2",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/64eafb25d375638d91df992d3603256ff8df52e2"
+    },
+    {
+      "origin": "libffi",
+      "version": "3.8.2-r1",
+      "aports_commit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/aa6e8637fb04989a94a2584544a9a161b17d42a0"
+    },
+    {
+      "origin": "libidn2",
+      "version": "2.3.8-r0",
+      "aports_commit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/8240e09aa2fdd8f9979b2016be082273965aff0c"
+    },
+    {
+      "origin": "libpsl",
+      "version": "0.21.5-r3",
+      "aports_commit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/6bd45b53fb316dc01bda59f5feaf1e127eb64f22"
+    },
+    {
+      "origin": "libunistring",
+      "version": "1.4.2-r0",
+      "aports_commit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c"
+    },
+    {
+      "origin": "liburing",
+      "version": "2.15-r0",
+      "aports_commit": "7344d017446e17dc6925a188d5ccfedf8f4f4edd",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/7344d017446e17dc6925a188d5ccfedf8f4f4edd"
+    },
+    {
+      "origin": "libverto",
+      "version": "0.3.2-r2",
+      "aports_commit": "84a227baf001b6e0208e3352b294e4d7a40e93de",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/84a227baf001b6e0208e3352b294e4d7a40e93de"
+    },
+    {
+      "origin": "libxml2",
+      "version": "2.13.9-r5",
+      "aports_commit": "28cefc597a1524f6bfd57ad73c234ce901f09834",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/28cefc597a1524f6bfd57ad73c234ce901f09834"
+    },
+    {
+      "origin": "libxslt",
+      "version": "1.1.43-r4",
+      "aports_commit": "945919ce17a363f8a2f2a70458dfa286cbed8d15",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/945919ce17a363f8a2f2a70458dfa286cbed8d15"
+    },
+    {
+      "origin": "llvm22",
+      "version": "22.1.8-r1",
+      "aports_commit": "97f094c48f12c1ae9e84ba396ff19ab7beec4068",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/97f094c48f12c1ae9e84ba396ff19ab7beec4068"
+    },
+    {
+      "origin": "lz4",
+      "version": "1.10.0-r1",
+      "aports_commit": "1f16962f34234a77fab0f4651459c4381b4a0cd6",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/1f16962f34234a77fab0f4651459c4381b4a0cd6"
+    },
+    {
+      "origin": "musl",
+      "version": "1.2.6-r7",
+      "aports_commit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "origin": "ncurses",
+      "version": "6.6_p20261114-r0",
+      "aports_commit": "ab3642382454a22a21319ef99ee271d18233b069",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/ab3642382454a22a21319ef99ee271d18233b069"
+    },
+    {
+      "origin": "nghttp2",
+      "version": "1.71.0-r0",
+      "aports_commit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/f1de02360edd4c640f0661262a930f4cad6c2c2f"
+    },
+    {
+      "origin": "nss_wrapper",
+      "version": "1.1.12-r1",
+      "aports_commit": "44ce39a091100c59a3bd90df6c0312d302be3171",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/44ce39a091100c59a3bd90df6c0312d302be3171"
+    },
+    {
+      "origin": "openldap",
+      "version": "2.6.15-r0",
+      "aports_commit": "6ad358ae099e92d5c59fb8463b6b5e0ae58fd70f",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/6ad358ae099e92d5c59fb8463b6b5e0ae58fd70f"
+    },
+    {
+      "origin": "openssl",
+      "version": "3.5.10-r0",
+      "aports_commit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/50ad5d792191f346db948d0ca6614c561e3d3b4b"
+    },
+    {
+      "origin": "pax-utils",
+      "version": "1.3.11-r0",
+      "aports_commit": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/b52be3442ea62ff9338745ccac4792fd4c57ab46"
+    },
+    {
+      "origin": "readline",
+      "version": "8.3.3-r1",
+      "aports_commit": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/a854c03acdac188901fb012f7acbee70a36e8041"
+    },
+    {
+      "origin": "tzdata",
+      "version": "2026f-r0",
+      "aports_commit": "99b2eee03e7395355bbab078555618a88b3c47b9",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/99b2eee03e7395355bbab078555618a88b3c47b9"
+    },
+    {
+      "origin": "util-linux",
+      "version": "2.42.4-r3",
+      "aports_commit": "087ea48145e24307010ba91f403c5ff8f402568c",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/087ea48145e24307010ba91f403c5ff8f402568c"
+    },
+    {
+      "origin": "xz",
+      "version": "5.8.5-r0",
+      "aports_commit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/9d880e4d52b41141cc81ecd3e4ad39d7eb607923"
+    },
+    {
+      "origin": "zlib",
+      "version": "1.4-r0",
+      "aports_commit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/b2950bb0ed4be3c96c018350a4d1848316bf211c"
+    },
+    {
+      "origin": "zstd",
+      "version": "1.6.0-r1",
+      "aports_commit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "recipe_revision": "https://github.com/alpinelinux/aports/tree/feb6f46f38c5a25cb9b9cebb594733e9edea6be1"
+    }
+  ]
+}

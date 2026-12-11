@@ -40,3 +40,7 @@ See [ELK.js source notice](elkjs/0.12.2/SOURCE-NOTICE.md), [upstream notices](el
 The actual OS packages depend on the exact image and architecture. For source and licensing inquiries, provide the image digest using the contact above. Ubuntu packages use their individual upstream terms; the relevant source package and version must match the binary. [Ubuntu source package archive](https://launchpad.net/ubuntu/+source) and [Psycopg upstream](https://github.com/psycopg/psycopg) are starting points, not substitutes for applicable distribution obligations. A separately distributed PostgreSQL derivative requires its own image-specific notice and source record.
 
 No proprietary UTU Engine application source is hosted here.
+
+### PostgreSQL 18.7 Alpine candidate
+
+See [the candidate PostgreSQL source references](postgresql/18.7-alpine/SOURCE-REFERENCES.md) for pinned PostgreSQL, gosu, Go and Alpine package revisions. This is a reference for an image under qualification, not a published image or a complete corresponding-source offer.
