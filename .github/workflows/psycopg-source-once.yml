@@ -1,0 +1,90 @@
+name: One-time exact Psycopg candidate source archive
+on:
+  push:
+    branches: [docs/psycopg-exact-source-20261211]
+    paths: [.github/workflows/psycopg-source-once.yml]
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'utu-engine/platform' && github.event.head_commit.message == 'Publish verified Psycopg candidate source materials once'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Verify exact locked release source and wheel metadata
+        run: |
+          set -euo pipefail
+          mkdir package
+          python3 - <<'PY'
+          import hashlib, json, pathlib, tarfile, urllib.request, urllib.parse, zipfile, io
+          root=pathlib.Path("package")
+          approved={"a1db9f7148b06a28606767efaca51fa6f9398c5c0a3810519be69d7000bdb631","c081f2250df751a943036e42db6df4571c66cd0aabe8291a7a506512b12007d2"}
+          def get(url, host, limit=16000000):
+              if urllib.parse.urlsplit(url).scheme!="https" or urllib.parse.urlsplit(url).hostname!=host: raise ValueError("Unexpected source authority")
+              with urllib.request.urlopen(url,timeout=60) as r:
+                  if urllib.parse.urlsplit(r.geturl()).hostname!=host: raise ValueError("Unexpected redirect")
+                  b=r.read(limit+1)
+              if len(b)>limit: raise ValueError("Input exceeds limit")
+              return b
+          metadata=json.loads(get("https://pypi.org/pypi/psycopg/3.3.6/json","pypi.org"))
+          assert metadata["info"]["name"].lower()=="psycopg" and metadata["info"]["version"]=="3.3.6"
+          records=[]
+          for entry in metadata["urls"]:
+              if entry["digests"]["sha256"] not in approved: continue
+              name=entry["filename"]
+              assert pathlib.Path(name).name==name
+              b=get(entry["url"],"files.pythonhosted.org")
+              assert len(b)==entry["size"] and hashlib.sha256(b).hexdigest()==entry["digests"]["sha256"]
+              records.append({"file":name,"sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b),"url":entry["url"],"type":entry["packagetype"]})
+              if entry["packagetype"]=="sdist":
+                  with tarfile.open(fileobj=io.BytesIO(b)) as t:
+                      names=t.getnames()
+                      assert any(n.endswith("/pyproject.toml") for n in names) and any(n.endswith(".py") for n in names)
+                      assert any("LICENSE" in pathlib.PurePosixPath(n).name.upper() or "COPYING" in pathlib.PurePosixPath(n).name.upper() for n in names)
+                  (root/name).write_bytes(b)
+              elif entry["packagetype"]=="bdist_wheel":
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      names=z.namelist()
+                      assert not any(n.endswith((".so",".pyd",".dll")) for n in names)
+                      assert any(n.endswith(".dist-info/METADATA") for n in names)
+                      for n in names:
+                          if ".dist-info/" in n and (n.endswith("/METADATA") or "LICENSE" in pathlib.PurePosixPath(n).name.upper() or "COPYING" in pathlib.PurePosixPath(n).name.upper()):
+                              out=root/("wheel-"+pathlib.PurePosixPath(n).name)
+                              data=z.read(n)
+                              if out.exists() and out.read_bytes()!=data: raise ValueError("Conflicting wheel notice")
+                              out.write_bytes(data)
+          assert {r["sha256"] for r in records}==approved
+          assert {r["type"] for r in records}=={"sdist","bdist_wheel"}
+          (root/"source-manifest.json").write_text(json.dumps({"schema":1,"component":"psycopg","version":"3.3.6","status":"candidate_source_evidence","records":records,"wheel_is_pure_python":True,"license_expression":metadata["info"].get("license_expression")},indent=2)+"\n")
+          print(json.dumps(records,indent=2))
+          PY
+          cd package
+          find . -maxdepth 1 -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/SHA256SUMS"
+          cp "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: psycopg-exact-source
+          path: package/
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: collect
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Publish exact source and notice references only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = utu-engine/platform
+          mkdir package
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name psycopg-exact-source --dir package
+          cd package
+          sha256sum -c SHA256SUMS
+          tag=third-party-psycopg-3.3.6-sources
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 1; fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target 025ec97ffd42b280a2f08238d25c22297a1dd490 --prerelease --latest=false --title "Psycopg 3.3.6 exact source reference" --notes "Exact locked upstream source distribution, wheel metadata and original license notices. The wheel itself is not redistributed by this reference release. No proprietary application source or product image. Final LGPL compliance review remains required." ./*
