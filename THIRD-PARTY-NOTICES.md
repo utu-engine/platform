@@ -51,3 +51,11 @@ ELK.js 0.12.2 is being prepared for a future UTU Engine release under EPL-2.0. S
 ## Third-party source access
 
 See [Third-party source availability](third-party/SOURCES.md) for source references, release-specific access instructions and licensing contact information. The ELK.js candidate review identified EPL-1.0 and Apache-1.1 file-level notices in EMF GWT; the [full EPL-1.0](LICENSES/EPL-1.0.txt) and [Apache-1.1](LICENSES/Apache-1.1.txt) texts are provided alongside existing upstream notices. A candidate list is not a statement of complete compliance or a published release inventory.
+
+## Published candidate corresponding-source materials (not a release approval)
+
+- [Reproduced ELK.js candidate source package and supplements](third-party/elkjs/0.12.2/reproducible-candidate/README.md), including actual resolved Guava 33.3.0-jre and GWT runtime source materials.
+- [Ubuntu 26.04 runtime candidate archive manifest](third-party/ubuntu/26.04/source-archive-manifest.json): 87 exact source-package versions from the internal AMD64 and ARM64 candidates, with original source notices and SHA-256 archive checksums.
+- [PostgreSQL 18.7 Alpine candidate archive manifest](third-party/postgresql/18.7-alpine/source-archive-manifest.json): 43 pinned Alpine recipe revisions plus PostgreSQL, gosu and Go source/build inputs.
+
+These are public source-only materials; they do not change the current product/Helm release or authorize distribution of a new image. No proprietary application source is included.

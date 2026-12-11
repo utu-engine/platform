@@ -13,7 +13,7 @@ If a required third-party source, build material or notice is missing, please co
 A [public upstream source reference archive](https://github.com/utu-engine/platform/releases/download/third-party-elkjs-0.12.2-sources/utu-elkjs-0.12.2-upstream-source-reference.tar.gz) and its [SHA-256 checksum](https://github.com/utu-engine/platform/releases/download/third-party-elkjs-0.12.2-sources/utu-elkjs-0.12.2-upstream-source-reference.tar.gz.sha256) are available without access to the private application repository. The archive contains unmodified upstream source materials and licenses; the prebuilt generated `lib` directory is intentionally excluded. This is a source-only reference package, not a UTU Engine product release or a complete corresponding-source offer.
 
 
-The following upstream source archives were retrieved during preparation of an upcoming release. The exact generated worker composition and source correspondence are still under review. This list does not describe a completed or newly published product release.
+The following original upstream source archives were retrieved during preparation of an upcoming release. The two Guava 31.1-jre entries are historical reference inputs only; the independently reproduced candidate resolves both Guava and Guava GWT at 33.3.0-jre, supplied by the resolved source supplement below. The exact generated worker composition and source correspondence are still under review. This list does not describe a completed or newly published product release.
 
 | Component | Version | Upstream source |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The following upstream source archives were retrieved during preparation of an u
 
 The [component source checksum manifest](elkjs/0.12.2/component-sources.json) records the exact source archive URLs, byte lengths and SHA-256 digests verified during candidate preparation.
 
-See [ELK.js source notice](elkjs/0.12.2/SOURCE-NOTICE.md), [upstream notices](elkjs/0.12.2/UPSTREAM-LICENSE-EVIDENCE.md) and the full license texts in [LICENSES](../LICENSES/). EMF Common/Ecore sources contain EPL-1.0 notices; some Ecore files also carry Apache Software License 1.1 notices. Preserve the original file-specific notices and terms. Guava, GWT, Xtext/Xtend and generated JavaScript may contain additional component-specific terms. MELK snapshot provenance and generated-code correspondence remain under review.
+See [ELK.js source notice](elkjs/0.12.2/SOURCE-NOTICE.md), [upstream notices](elkjs/0.12.2/UPSTREAM-LICENSE-EVIDENCE.md) and the full license texts in [LICENSES](../LICENSES/). EMF Common/Ecore sources contain EPL-1.0 notices; some Ecore files also carry Apache Software License 1.1 notices. Preserve the original file-specific notices and terms. Guava, GWT, Xtext/Xtend and generated JavaScript may contain additional component-specific terms. The original upstream worker's historical MELK snapshot provenance remains unresolved. The replacement candidate instead uses immutable MELK 0.12.0 and independently matched output bytes; final license and release review remain pending.
 
 ## Operating system and database components
 
