@@ -1,0 +1,96 @@
+name: One-time GWT runtime source correspondence
+on:
+  push:
+    branches: [docs/elkjs-gwt-runtime-sources-20261211]
+    paths: [.github/workflows/elkjs-gwt-runtime-source-once.yml]
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'utu-engine/platform' && github.event.head_commit.message == 'Collect exact GWT runtime source supplement once'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Retrieve matching GWT development source and verify exact locked binary
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source"
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, urllib.request, urllib.parse, zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"source"
+          base="https://repo.maven.apache.org/maven2/org/gwtproject/gwt-dev/2.13.0/"
+          expected="2d3368f7582d9e56bcf0103ef53c20ca806e544d485b853bb07baee465deef45"
+          def fetch(name):
+              with urllib.request.urlopen(base+name,timeout=90) as r:
+                  if urllib.parse.urlsplit(r.geturl()).hostname!="repo.maven.apache.org": raise ValueError("Unexpected redirect")
+                  b=r.read(90_000_001)
+              if len(b)>90_000_000: raise ValueError("Input too large")
+              return b
+          binary=fetch("gwt-dev-2.13.0.jar")
+          if hashlib.sha256(binary).hexdigest()!=expected: raise ValueError("Locked binary mismatch")
+          records=[]
+          for name in ("gwt-dev-2.13.0-sources.jar","gwt-dev-2.13.0.pom"):
+              b=fetch(name)
+              (root/name).write_bytes(b)
+              records.append({"file":name,"url":base+name,"sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b)})
+          if records[1]["sha256"]!="764e5d8820521399d258093944cc4d4fea9d88f5fab69117b6bfdc55d8cc6bb3": raise ValueError("Locked POM mismatch")
+          required=["com/google/gwt/dev/jjs/intrinsic/com/google/gwt/lang/"+n+".java" for n in ("Array","Cast","CollapsedPropertyHolder","Exceptions","ModuleUtils","Runtime")]+["com/google/gwt/lang/"+n+".java" for n in ("BigLongLib","BigLongLibBase","LongLib")]
+          with zipfile.ZipFile(io.BytesIO(binary)) as b, zipfile.ZipFile(root/"gwt-dev-2.13.0-sources.jar") as s:
+              matches={}
+              for name in required:
+                  candidates=[p for p in s.namelist() if p==name or p.endswith("/"+name)]
+                  if not candidates:
+                      candidates=[p for p in b.namelist() if p==name or p.endswith("/"+name)]
+                      if len(candidates)==1:
+                          target=root/"binary-embedded-original-source"/name
+                          target.parent.mkdir(parents=True,exist_ok=True)
+                          target.write_bytes(b.read(candidates[0]))
+                          matches[name]={"path":str(target.relative_to(root)),"origin":"verified GWT binary Java source"}
+                          continue
+                  if len(candidates)!=1: raise ValueError("Missing or ambiguous compiler source: "+name+" "+str(candidates))
+                  matches[name]={"path":candidates[0],"origin":"source JAR"}
+              for p in b.namelist():
+                  if p.upper().startswith("META-INF/") and not p.endswith("/") and pathlib.PurePosixPath(p).name.upper().startswith(("LICENSE","NOTICE","COPYING")):
+                      dest=root/("binary-notice-"+pathlib.PurePosixPath(p).name)
+                      data=b.read(p)
+                      if dest.exists() and dest.read_bytes()!=data: raise ValueError("Conflicting notice")
+                      dest.write_bytes(data)
+          (root/"source-manifest.json").write_text(json.dumps({"schema":1,"status":"candidate_source_evidence","coordinate":"org.gwtproject:gwt-dev:2.13.0","binary_sha256":expected,"files":records,"compiler_source_paths":matches},indent=2)+"\n")
+          (root/"README.md").write_text("GWT compiler runtime source supplement for the independently reproduced ELK.js candidate. All sources retain their original licenses. This is source evidence, not distribution approval. The compiler generates the synthetic EntryMethodHolder, ClassLiteralHolder and Java array type entries from its source and the build inputs.\n")
+          print(json.dumps(matches,indent=2))
+          PY
+          cd "$RUNNER_TEMP/source"
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/source.sha256"
+          cp "$RUNNER_TEMP/source.sha256" SHA256SUMS
+          sha256sum -c SHA256SUMS
+          mkdir -p "$RUNNER_TEMP/package"
+          tar -czf "$RUNNER_TEMP/package/utu-elkjs-0.12.2-gwt-runtime-sources.tar.gz" .
+          cd "$RUNNER_TEMP/package"
+          sha256sum utu-elkjs-0.12.2-gwt-runtime-sources.tar.gz > utu-elkjs-0.12.2-gwt-runtime-sources.tar.gz.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: elk-gwt-runtime-source-supplement
+          path: ${{ runner.temp }}/package/
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: collect
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Publish source-only supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = utu-engine/platform
+          mkdir package
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name elk-gwt-runtime-source-supplement --dir package
+          cd package
+          sha256sum -c utu-elkjs-0.12.2-gwt-runtime-sources.tar.gz.sha256
+          tag=third-party-elkjs-0.12.2-gwt-runtime-sources
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 1; fi
+          if gh api "/repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then exit 1; fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target 8d51242db4a79f8fa07dc49acf180caa5632618b --prerelease --latest=false --title "ELK.js 0.12.2 GWT runtime source supplement" --notes "Source-only GWT 2.13.0 compiler runtime material for the reproducible ELK.js candidate. Not a product release or distribution approval." utu-elkjs-0.12.2-gwt-runtime-sources.tar.gz utu-elkjs-0.12.2-gwt-runtime-sources.tar.gz.sha256
