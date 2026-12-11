@@ -1,0 +1,88 @@
+name: One-time exact Ubuntu runtime candidate source archives
+on:
+  push:
+    branches: [docs/ubuntu-runtime-source-package-20261211]
+    paths: [.github/workflows/ubuntu-runtime-source-once.yml]
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'utu-engine/platform' && github.event.head_commit.message == 'Collect Ubuntu runtime candidate sources once'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Collect exact authenticated Ubuntu sources
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir input output package
+          python3 - <<'PY'
+          import pathlib,os
+          p=pathlib.Path("third-party/ubuntu/26.04/runtime-candidate-source-index.tsv")
+          rows=p.read_text().splitlines()
+          assert len(rows)==87 and len(set(rows))==87
+          pathlib.Path("input/source-index.tsv").write_text("\n".join(r for i,r in enumerate(rows) if i%4==int(os.environ["SHARD"]))+"\n")
+          PY
+          cp third-party/ubuntu/26.04/collect-source-reference.py input/
+          docker run --rm -v "$PWD/input:/input:ro" -v "$PWD/output:/source-evidence" ubuntu:26.04 sh -ec 'apt-get update -o Acquire::Retries=3; apt-get install -y --no-install-recommends python3; python3 /input/collect-source-reference.py'
+          sudo chown -R "$(id -u):$(id -g)" output
+          cd output
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/source.sha256"
+          cp "$RUNNER_TEMP/source.sha256" SHA256SUMS
+          sha256sum -c SHA256SUMS
+          f="utu-ubuntu-26.04-runtime-candidate-sources-$SHARD.tar.gz"
+          tar -czf "../package/$f" .
+          cd ../package
+          sha256sum "$f" > "$f.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ubuntu-source-shard-${{ matrix.shard }}
+          path: package/
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: collect
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Verify all exact source records and publish source-only reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = utu-engine/platform
+          mkdir package combined
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'ubuntu-source-shard-*' --dir package
+          for f in package/*/*; do test -f "$f"; cp "$f" combined/; done
+          cd combined
+          test "$(find . -name '*.tar.gz' | wc -l)" -eq 4
+          sha256sum -c ./*.sha256
+          python3 - <<'PY'
+          import tarfile,glob,json
+          seen=set()
+          for f in glob.glob("*.tar.gz"):
+              with tarfile.open(f) as t:
+                  d=json.load(t.extractfile("./source-index.json"))
+                  assert not d["unresolved"] and d["verified"]==d["requested"]==len(d["sources"])
+                  for r in d["sources"]:
+                      k=(r["source"],r["version"])
+                      assert k not in seen
+                      seen.add(k)
+          assert len(seen)==87,len(seen)
+          print("87 exact authenticated source package versions verified")
+          PY
+          tag=third-party-ubuntu-26.04-runtime-candidate-sources
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 1; fi
+          if gh api "/repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then exit 1; fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target 426891723d725d40df301b42de94cd08b90bf641 --prerelease --latest=false --title "Ubuntu 26.04 runtime candidate source references" --notes "Source-only archives of 87 exact Ubuntu source-package versions verified against authenticated indexes. No UTU proprietary code or images included. Not a product release or final legal approval." ./*.tar.gz ./*.sha256
