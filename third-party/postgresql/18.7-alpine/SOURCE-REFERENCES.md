@@ -63,3 +63,17 @@ The table records 43 distinct installed origin/version/aports revision triples f
 [Machine-readable source reference index](aports-source-index.json). Alpine source archive mirror: https://distfiles.alpinelinux.org/distfiles/v3.25/.
 
 A release-specific image digest, complete source package and build materials, notices and distribution approval must be recorded before a derivative is offered for download. For source access requests, see [Third-party source availability](../../SOURCES.md). No proprietary application source is included here.
+
+## Published source-only archive set
+
+[Source reference release](https://github.com/utu-engine/platform/releases/tag/third-party-postgresql-18.7-alpine-source-reference). All 43 distinct pinned recipe revisions and the declared SHA-512-checked distfiles were collected and published. The separate upstream build archive includes PostgreSQL 18.7, pinned gosu/Go sources, verified Go modules and the derivative build recipe. This is not a database image release or final distribution approval.
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [utu-postgresql-18.7-alpine-sources-0.tar.gz](https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-alpine-sources-0.tar.gz) | 196043686 | `d1a25ad05ead0609a88829f40265492b07215e229c3a46ca6e5b157d3b425543` |
+| [utu-postgresql-18.7-alpine-sources-1.tar.gz](https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-alpine-sources-1.tar.gz) | 118491668 | `8c28c738ef61ed9d3a8453c2a199203d047a41acae94517c3c1a4fa0c6c498b7` |
+| [utu-postgresql-18.7-alpine-sources-2.tar.gz](https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-alpine-sources-2.tar.gz) | 25926559 | `52d1a361af3288b254acd36ba7f58f569cbda798b47834fcb3923b3f59d3b47f` |
+| [utu-postgresql-18.7-alpine-sources-3.tar.gz](https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-alpine-sources-3.tar.gz) | 150005551 | `4b23836f39e53db227f0de444633f90f7d7780e3ff24b9ca59328c317335679b` |
+| [utu-postgresql-18.7-upstream-build-sources.tar.gz](https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-upstream-build-sources.tar.gz) | 59908028 | `f97c7224e1c27d576096e7c1d78a0ecea37ca3875ca5448acfbf23a563941e6e` |
+
+[Machine-readable archive manifest](source-archive-manifest.json).

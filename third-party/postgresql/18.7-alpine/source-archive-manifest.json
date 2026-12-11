@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "published_candidate_source_reference_pending_release_review",
+  "distinct_aports_revisions": 43,
+  "archives": [
+    {
+      "name": "utu-postgresql-18.7-alpine-sources-0.tar.gz",
+      "bytes": 196043686,
+      "sha256": "d1a25ad05ead0609a88829f40265492b07215e229c3a46ca6e5b157d3b425543",
+      "url": "https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-alpine-sources-0.tar.gz"
+    },
+    {
+      "name": "utu-postgresql-18.7-alpine-sources-1.tar.gz",
+      "bytes": 118491668,
+      "sha256": "8c28c738ef61ed9d3a8453c2a199203d047a41acae94517c3c1a4fa0c6c498b7",
+      "url": "https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-alpine-sources-1.tar.gz"
+    },
+    {
+      "name": "utu-postgresql-18.7-alpine-sources-2.tar.gz",
+      "bytes": 25926559,
+      "sha256": "52d1a361af3288b254acd36ba7f58f569cbda798b47834fcb3923b3f59d3b47f",
+      "url": "https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-alpine-sources-2.tar.gz"
+    },
+    {
+      "name": "utu-postgresql-18.7-alpine-sources-3.tar.gz",
+      "bytes": 150005551,
+      "sha256": "4b23836f39e53db227f0de444633f90f7d7780e3ff24b9ca59328c317335679b",
+      "url": "https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-alpine-sources-3.tar.gz"
+    },
+    {
+      "name": "utu-postgresql-18.7-upstream-build-sources.tar.gz",
+      "bytes": 59908028,
+      "sha256": "f97c7224e1c27d576096e7c1d78a0ecea37ca3875ca5448acfbf23a563941e6e",
+      "url": "https://github.com/utu-engine/platform/releases/download/third-party-postgresql-18.7-alpine-source-reference/utu-postgresql-18.7-upstream-build-sources.tar.gz"
+    }
+  ]
+}
