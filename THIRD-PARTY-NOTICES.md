@@ -59,3 +59,5 @@ See [Third-party source availability](third-party/SOURCES.md) for source referen
 - [PostgreSQL 18.7 Alpine candidate archive manifest](third-party/postgresql/18.7-alpine/source-archive-manifest.json): 43 pinned Alpine recipe revisions plus PostgreSQL, gosu and Go source/build inputs.
 
 These are public source-only materials; they do not change the current product/Helm release or authorize distribution of a new image. No proprietary application source is included.
+
+[Psycopg 3.3.6 source reference and original notices](third-party/psycopg/3.3.6/README.md) are available for the candidate package; this does not by itself establish LGPL compliance.

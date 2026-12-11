@@ -60,3 +60,5 @@ The [GWT runtime source supplement](https://github.com/utu-engine/platform/relea
 [Ubuntu 26.04 internal runtime candidate source inventory](ubuntu/26.04/README.md) records 87 source-package versions, identical on both inspected architectures. Final release-specific source delivery remains under review.
 
 [Ubuntu 26.04 runtime candidate source archives](https://github.com/utu-engine/platform/releases/tag/third-party-ubuntu-26.04-runtime-candidate-sources) are published; four archives, 87 exact source-package versions, verified against authenticated Ubuntu source indexes. See [archive manifest](ubuntu/26.04/source-archive-manifest.json).
+
+[Psycopg 3.3.6 exact source distribution](psycopg/3.3.6/README.md) and original wheel license metadata are published against the production lock SHA-256. Final LGPL packaging/replacement and release review remain required.
