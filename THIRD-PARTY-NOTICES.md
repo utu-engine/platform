@@ -2,7 +2,7 @@
 
 UTU Engine is proprietary software governed by its [End User License Agreement](LICENSE). It uses or can be deployed alongside third-party software subject to separate licenses. The UTU Engine EULA does **not** supersede those licenses or remove rights granted by their licensors.
 
-This document provides an **initial, source-verified public inventory** of identified dependencies as of 13 November 2026. It is not an exhaustive Software Bill of Materials (SBOM), a complete inventory of transitive dependencies, or a substitute for mandatory full license texts, attribution notices, source offers, or other license-specific distribution obligations. The exact components in a published release must be verified against that release's images and artifacts.
+This document provides an **initial, source-verified public inventory** of identified dependencies as initially compiled on 13 November 2026 and supplemented with candidate source references on 11 December 2026. It is not an exhaustive Software Bill of Materials (SBOM), a complete inventory of transitive dependencies, or a substitute for mandatory full license texts, attribution notices, source offers, or other license-specific distribution obligations. The exact components in a published release must be verified against that release's images and artifacts.
 
 ## Identified third-party components
 
@@ -47,3 +47,7 @@ For a correction to this inventory or a third-party licensing question, contact 
 ## Upcoming topology layout component — candidate only
 
 ELK.js 0.12.2 is being prepared for a future UTU Engine release under EPL-2.0. See the [candidate source and license record](third-party/elkjs/0.12.2/SOURCE-NOTICE.md). This does not change the existing v1.0.0 release inventory. External distribution remains gated on embedded-dependency, source and final-image review.
+
+## Third-party source access
+
+See [Third-party source availability](third-party/SOURCES.md) for source references, release-specific access instructions and licensing contact information. The ELK.js candidate review identified EPL-1.0 and Apache-1.1 file-level notices in EMF GWT; the [full EPL-1.0](LICENSES/EPL-1.0.txt) and [Apache-1.1](LICENSES/Apache-1.1.txt) texts are provided alongside existing upstream notices. A candidate list is not a statement of complete compliance or a published release inventory.

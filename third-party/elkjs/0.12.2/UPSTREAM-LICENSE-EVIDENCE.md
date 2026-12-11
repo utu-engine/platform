@@ -12,3 +12,7 @@ These unmodified upstream project notices are preserved as evidence and included
 | XTEXT-2.36.0-NOTICE.md | [source](https://github.com/eclipse-xtext/xtext/blob/6c3118540d0d646b604079b1f4e9dd89fe4a9bd9/NOTICE.md) | `7d46a98235ea5bd0252940942ac5e9dc29ca3b71` |
 
 The upstream ELK.js release explicitly identifies ELK 0.12.2. Its build declares GWT 2.13.0, Guava 31.1-jre, EMF/GWT 2.12.4, Xtext/Xtend 2.36.0, and MELK 0.13.0-SNAPSHOT. The upstream unminified generated worker contains identifiers for com.google.gwt, com.google.common, and org.eclipse.emf. This is not a complete class-to-source mapping, nor a complete SBOM. Remaining: retrieve and review exact EMF/GWT source JARs and notices; establish relevant generated code/source mapping and snapshot provenance; review embedded code and preserve applicable notices; verify packaged final OCI artifacts. Production distribution remains pending.
+
+## Source archive review (11 December 2026)
+
+Source JARs for EMF Common/Ecore, Guava/GWT and Xtext/Xtend and the Babel/Browserify package archives have now been retrieved. EMF Java headers contain EPL-1.0 notices; Ecore `RegEx.java` and `DataValue.java` also carry Apache-1.1 terms. The original notices remain in the upstream source archives. See the [source reference list](../../SOURCES.md) and the additional full license texts. Exact historical generator snapshot and generated-source mapping remain unresolved; this record does not authorize distribution.

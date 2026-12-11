@@ -1,0 +1,37 @@
+# Third-party source availability
+
+UTU Engine is proprietary freeware. Third-party components retain their own licenses and copyright notices. Nothing in the UTU Engine EULA restricts rights independently granted by those licenses.
+
+## Release-specific materials
+
+For the exact release you received, consult [GitHub Releases](https://github.com/utu-engine/platform/releases), the notices supplied with the image, and the [third-party notices](../THIRD-PARTY-NOTICES.md). Version-specific source archives and checksums will be listed here when the corresponding release is qualified. A candidate source list is not a complete corresponding-source offer, nor proof that a component is shipped in a particular release.
+
+If a required third-party source, build material or notice is missing, please contact **support@utu-engine.com** with the UTU Engine version, immutable OCI image digest and component name. Do not include credentials or private diagnostic data. Applicable upstream source-access rights are not contingent on acceptance of additional proprietary terms.
+
+## ELK.js 0.12.2 — candidate source references
+
+The following upstream source archives were retrieved during preparation of an upcoming release. The exact generated worker composition and source correspondence are still under review. This list does not describe a completed or newly published product release.
+
+| Component | Version | Upstream source |
+| --- | --- | --- |
+| ELK.js | 0.12.2 | [Pinned source and build scripts](https://github.com/kieler/elkjs/archive/4ef2a1def157aab8a5ba6ae0807f888c982f8f7d.tar.gz) |
+| Java Eclipse ELK | 0.12.2 | [Pinned source](https://github.com/eclipse-elk/elk/archive/cd287dc28adc79628ebaaee93d4e47b9e54f4622.tar.gz) |
+| EMF Common | 2.12.4 | [Source JAR](https://repo.maven.apache.org/maven2/com/genmymodel/emf/gwt/emf-common/2.12.4/emf-common-2.12.4-sources.jar) |
+| EMF Ecore | 2.12.4 | [Source JAR](https://repo.maven.apache.org/maven2/com/genmymodel/emf/gwt/emf-ecore/2.12.4/emf-ecore-2.12.4-sources.jar) |
+| Guava GWT | 31.1-jre | [Source JAR](https://repo.maven.apache.org/maven2/com/google/guava/guava-gwt/31.1-jre/guava-gwt-31.1-jre-sources.jar) |
+| Guava | 31.1-jre | [Source JAR](https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-jre/guava-31.1-jre-sources.jar) |
+| GWT User | 2.13.0 | [Source JAR](https://repo.maven.apache.org/maven2/org/gwtproject/gwt-user/2.13.0/gwt-user-2.13.0-sources.jar) |
+| Xtext Xbase Lib | 2.36.0 | [Source JAR](https://repo.maven.apache.org/maven2/org/eclipse/xtext/org.eclipse.xtext.xbase.lib/2.36.0/org.eclipse.xtext.xbase.lib-2.36.0-sources.jar) |
+| Xtend Lib | 2.36.0 | [Source JAR](https://repo.maven.apache.org/maven2/org/eclipse/xtend/org.eclipse.xtend.lib/2.36.0/org.eclipse.xtend.lib-2.36.0-sources.jar) |
+| Xtext Xbase GWT | 2.36.0 | [Source JAR](https://repo.maven.apache.org/maven2/org/eclipse/xtext/org.eclipse.xtext.xbase.lib.gwt/2.36.0/org.eclipse.xtext.xbase.lib.gwt-2.36.0-sources.jar) |
+| Xtend GWT | 2.36.0 | [Source JAR](https://repo.maven.apache.org/maven2/org/eclipse/xtend/org.eclipse.xtend.lib.gwt/2.36.0/org.eclipse.xtend.lib.gwt-2.36.0-sources.jar) |
+| Babel helpers | 7.29.7 | [Package source](https://registry.npmjs.org/@babel/helpers/-/helpers-7.29.7.tgz) |
+| Browserify | 14.5.0 | [Package source](https://registry.npmjs.org/browserify/-/browserify-14.5.0.tgz) |
+
+See [ELK.js source notice](elkjs/0.12.2/SOURCE-NOTICE.md), [upstream notices](elkjs/0.12.2/UPSTREAM-LICENSE-EVIDENCE.md) and the full license texts in [LICENSES](../LICENSES/). EMF Common/Ecore sources contain EPL-1.0 notices; some Ecore files also carry Apache Software License 1.1 notices. Preserve the original file-specific notices and terms. Guava, GWT, Xtext/Xtend and generated JavaScript may contain additional component-specific terms. MELK snapshot provenance and generated-code correspondence remain under review.
+
+## Operating system and database components
+
+The actual OS packages depend on the exact image and architecture. For source and licensing inquiries, provide the image digest using the contact above. Ubuntu packages use their individual upstream terms; the relevant source package and version must match the binary. [Ubuntu source package archive](https://launchpad.net/ubuntu/+source) and [Psycopg upstream](https://github.com/psycopg/psycopg) are starting points, not substitutes for applicable distribution obligations. A separately distributed PostgreSQL derivative requires its own image-specific notice and source record.
+
+No proprietary UTU Engine application source is hosted here.

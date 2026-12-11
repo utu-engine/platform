@@ -14,3 +14,7 @@ ELK.js is independently licensed. Copyright (c) 2017, 2021 Kiel University and o
 The upstream version mapping does not independently prove the precise compiled input set. Before external distribution, review embedded third-party code, complete the applicable licenses and notices, confirm corresponding source availability including relevant generator inputs, and verify actual OCI release artifacts. The candidate SBOM covers only the direct ELK.js component. Source and licensing inquiries: support@utu-engine.com.
 
 No proprietary UTU source is included here.
+
+## Additional source and license references
+
+See the [component source table](../../SOURCES.md#elkjs-0122--candidate-source-references). EMF Common and Ecore source headers identify EPL-1.0; certain Ecore files additionally carry Apache Software License 1.1 terms. Retain the file-specific copyright and license notices. See [EPL-1.0](../../../LICENSES/EPL-1.0.txt) and [Apache-1.1](../../../LICENSES/Apache-1.1.txt). Component-level review and exact generated-code correspondence are not yet complete.

@@ -114,4 +114,4 @@ overwritten.
 
 UTU Engine is proprietary freeware for authorized personal and internal business use. See the [LICENSE](LICENSE) distributed in this repository and the [official license page](https://utu-engine.com/license/) for the applicable terms; review the license accompanying your installed release. Redistribution and third-party-facing commercialization are restricted. Third-party components retain their respective licenses;
 see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the initial public
-inventory and third-party attribution information.
+inventory and third-party attribution information. For source references and release-specific source-access instructions, see [third-party source availability](third-party/SOURCES.md).
