@@ -10,6 +10,9 @@ If a required third-party source, build material or notice is missing, please co
 
 ## ELK.js 0.12.2 — candidate source references
 
+A [public upstream source reference archive](https://github.com/utu-engine/platform/releases/download/third-party-elkjs-0.12.2-sources/utu-elkjs-0.12.2-upstream-source-reference.tar.gz) and its [SHA-256 checksum](https://github.com/utu-engine/platform/releases/download/third-party-elkjs-0.12.2-sources/utu-elkjs-0.12.2-upstream-source-reference.tar.gz.sha256) are available without access to the private application repository. The archive contains unmodified upstream source materials and licenses; the prebuilt generated `lib` directory is intentionally excluded. This is a source-only reference package, not a UTU Engine product release or a complete corresponding-source offer.
+
+
 The following upstream source archives were retrieved during preparation of an upcoming release. The exact generated worker composition and source correspondence are still under review. This list does not describe a completed or newly published product release.
 
 | Component | Version | Upstream source |
