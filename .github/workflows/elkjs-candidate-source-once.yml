@@ -1,0 +1,132 @@
+name: One-time public ELK candidate source material recovery
+on:
+  push:
+    branches: [docs/elkjs-reproducible-candidate-source-20261211]
+    paths: [.github/workflows/elkjs-candidate-source-once.yml]
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.repository == 'utu-engine/platform' && github.event.head_commit.message == 'Recover exact public ELK candidate build materials once'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      TZ: UTC
+      LANG: C.UTF-8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: dddabf0584edaec3ca54f20989f3f3ea45c3db0f
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+      - name: Fetch pinned upstream and tools
+        run: |
+          set -euo pipefail
+          for spec in 'elkjs kieler/elkjs 4ef2a1def157aab8a5ba6ae0807f888c982f8f7d' 'elk eclipse-elk/elk cd287dc28adc79628ebaaee93d4e47b9e54f4622'; do
+            read -r dir repo sha <<<"$spec"
+            git init "$RUNNER_TEMP/$dir"
+            git -C "$RUNNER_TEMP/$dir" fetch --depth 1 "https://github.com/$repo.git" "$sha"
+            git -C "$RUNNER_TEMP/$dir" checkout --detach FETCH_HEAD
+            test "$(git -C "$RUNNER_TEMP/$dir" rev-parse HEAD)" = "$sha"
+          done
+          curl -fsSL --retry 3 --max-time 180 https://services.gradle.org/distributions/gradle-8.10-bin.zip -o "$RUNNER_TEMP/gradle.zip"
+          printf '%s  %s\n' 5b9c5eb3f9fc2c94abaea57d90bd78747ca117ddbbf96c859d3741181a12bf2a "$RUNNER_TEMP/gradle.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          "$JAVA_HOME_17_X64/bin/java" -version 2>&1 | grep -F 'Temurin-17.0.21.1+2'
+          test "$(node --version)" = v22.23.5
+          test "$(npm --version)" = 10.9.9
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/elk-gradle-home" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/gradle-8.10/bin" >> "$GITHUB_PATH"
+      - name: Recover build inputs and require original fingerprints before strict build
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source-materials"
+          root="$RUNNER_TEMP/source-materials"
+          cd "$RUNNER_TEMP/elkjs"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("build.gradle")
+          s=p.read_text()
+          old="melk:   '0.13.0-SNAPSHOT'"
+          assert s.count(old)==1 and s.count("jcenter()")==1
+          s=s.replace(old,"melk:   '0.12.0'").replace("jcenter()","mavenCentral()")
+          s,count=re.subn(r"(?m)^    maven \{\s+url 'https://central\.sonatype\.com/repository/maven-snapshots'\s+\}", "", s)
+          assert count==1
+          s+="\n\ndependencyLocking { lockAllConfigurations() }\n"
+          s+="\ndependencyLocking { lockMode = LockMode.STRICT }\n"
+          old="maxHeapSize = '2G'"
+          assert s.count(old)==2
+          s=s.replace(old,old+"\n  args += ['-localWorkers', '1']\n  jvmArgs '-XX:ActiveProcessorCount=1', '-Duser.language=en', '-Duser.country=US', '-Duser.timezone=UTC'")
+          p.write_text(s)
+          Path("gradle.properties").write_text("org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8\norg.gradle.workers.max=2\n")
+          PY
+          git diff -- build.gradle gradle.properties > "$root/build.patch"
+          printf '%s  %s\n' d2f91272b1927f8cd4dfde2dc67e97794601e89e203469d51cdef80d66f30517 "$root/build.patch" | sha256sum -c -
+          python3 "$GITHUB_WORKSPACE/third-party/elkjs/0.12.2/reproducible-candidate/prepare_elk_stable_adapters.py" "$RUNNER_TEMP/elk"
+          git -C "$RUNNER_TEMP/elk" diff --check
+          git -C "$RUNNER_TEMP/elk" diff > "$root/java-adapter.patch"
+          printf '%s  %s\n' e170b8b3ad8d7b0b317222b7852b5a1433d3d96f6cecde8f5526bc0088918bce "$root/java-adapter.patch" | sha256sum -c -
+          printf '%s  %s\n' 6d9e9d46e772855a48650d723af7715019178c0d2211cf6ef0de3173f0e48fef package-lock.json | sha256sum -c -
+          rm -rf lib build
+          gradle --no-daemon --max-workers=1 --console=plain --write-locks --write-verification-metadata sha256 lib
+          printf '%s  %s\n' f271113cfaf4a4a10cf51fec6a73839c0741727081419bf153989332dffb6837 gradle.lockfile 44684616b96c5e63f383f768332eb8146a74e2624c8e8b63301749660edb7462 gradle/verification-metadata.xml | sha256sum -c -
+          cp gradle.lockfile gradle/verification-metadata.xml package-lock.json "$root/"
+          rm -rf lib build
+          gradle --no-daemon --max-workers=1 --console=plain --dependency-verification strict lib
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run js
+          npm test
+          cmp gradle.lockfile "$root/gradle.lockfile"
+          cmp gradle/verification-metadata.xml "$root/verification-metadata.xml"
+          printf '%s  %s\n' ccca46175c05bbd280b5de6c9853103711e52c666a101f145b717e345363e24d lib/elk-api.js 2000d1e7ca8c234a561a888d917aa6667857655177a8b3ec42672a5ac5aa4ca3 lib/elk-worker.min.js | sha256sum -c -
+          test "$(find build/src -type f | wc -l)" -eq 719
+          tar -czf "$root/generated-sources.tar.gz" -C build src
+          gradle --no-daemon --max-workers=1 --console=plain --offline dependencies --configuration gwt > "$root/gwt-dependency-graph.txt"
+          cp "$GITHUB_WORKSPACE/third-party/elkjs/0.12.2/reproducible-candidate/"{README.md,qualification.json,prepare_elk_stable_adapters.py} "$root/"
+      - name: Preserve original upstream source and license reference
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/source-materials"
+          curl -fsSL --retry 3 --max-time 180 https://github.com/utu-engine/platform/releases/download/third-party-elkjs-0.12.2-sources/utu-elkjs-0.12.2-upstream-source-reference.tar.gz -o "$root/upstream-source-reference.tar.gz"
+          printf '%s  %s\n' b14ae93e56aaca10b2739250f357d4c5ac23fb53cf373b59efbe0eb6a050a284 "$root/upstream-source-reference.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/candidate-source-package"
+          cd "$root"
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/source-payload.sha256"
+          cp "$RUNNER_TEMP/source-payload.sha256" SHA256SUMS
+          sha256sum -c SHA256SUMS
+          tar -czf "$RUNNER_TEMP/candidate-source-package/utu-elkjs-0.12.2-reproducible-candidate-sources.tar.gz" .
+          cd "$RUNNER_TEMP/candidate-source-package"
+          sha256sum utu-elkjs-0.12.2-reproducible-candidate-sources.tar.gz > utu-elkjs-0.12.2-reproducible-candidate-sources.tar.gz.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: elk-candidate-source-package
+          path: ${{ runner.temp }}/candidate-source-package/
+          if-no-files-found: error
+          retention-days: 14
+  publish-source-only:
+    needs: recover
+    if: needs.recover.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Publish source-only candidate reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = utu-engine/platform
+          mkdir source-package
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name elk-candidate-source-package --dir source-package
+          cd source-package
+          sha256sum -c utu-elkjs-0.12.2-reproducible-candidate-sources.tar.gz.sha256
+          tag=third-party-elkjs-0.12.2-reproducible-candidate-sources
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 1; fi
+          if gh api "/repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then exit 1; fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target dddabf0584edaec3ca54f20989f3f3ea45c3db0f --prerelease --latest=false --title "ELK.js 0.12.2 reproducible candidate — source materials only" --notes "Source-only candidate build materials; not a product release or complete corresponding-source/legal approval. No generated worker or proprietary UTU source is published." utu-elkjs-0.12.2-reproducible-candidate-sources.tar.gz utu-elkjs-0.12.2-reproducible-candidate-sources.tar.gz.sha256
