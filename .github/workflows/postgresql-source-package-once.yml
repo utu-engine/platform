@@ -1,0 +1,141 @@
+name: One-time public PostgreSQL candidate source package
+on:
+  push:
+    branches: [docs/postgresql-candidate-source-package-20261211]
+    paths: [.github/workflows/postgresql-source-package-once.yml]
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'utu-engine/platform' && github.event.head_commit.message == 'Collect pinned PostgreSQL source archives once'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Collect exact pinned recipe and declared distfiles
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib
+          r=json.loads(pathlib.Path("third-party/postgresql/18.7-alpine/aports-source-index.json").read_text())["records"]
+          assert len(r)==43
+          pathlib.Path(os.environ["RUNNER_TEMP"],"inventory.json").write_text(json.dumps({"packages":[x for i,x in enumerate(r) if i%4==int(os.environ["SHARD"])]}))
+          PY
+          python3 third-party/postgresql/18.7-alpine/collect-source-reference.py --inventory "$RUNNER_TEMP/inventory.json" --repo "$RUNNER_TEMP/aports" --output "$RUNNER_TEMP/source"
+          mkdir -p "$RUNNER_TEMP/package"
+          cd "$RUNNER_TEMP/source"
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/source.sha256"
+          cp "$RUNNER_TEMP/source.sha256" SHA256SUMS
+          sha256sum -c SHA256SUMS
+          f="utu-postgresql-18.7-alpine-sources-$SHARD.tar.gz"
+          tar -czf "$RUNNER_TEMP/package/$f" .
+          cd "$RUNNER_TEMP/package"
+          sha256sum "$f" > "$f.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pg-source-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/package/
+          if-no-files-found: error
+          retention-days: 14
+  upstream:
+    if: github.repository == 'utu-engine/platform' && github.event.head_commit.message == 'Collect pinned PostgreSQL source archives once'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Collect verified PostgreSQL, gosu, Go and module source inputs
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/source"
+          mkdir -p "$root" "$RUNNER_TEMP/package"
+          curl -fsSL --retry 3 --max-time 180 https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7.tar.bz2 -o "$root/postgresql-18.7.tar.bz2"
+          printf '%s  %s\n' 441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd "$root/postgresql-18.7.tar.bz2" | sha256sum -c -
+          for spec in 'gosu tianon/gosu 29b939aa5bd4dc588af765b8248f6e39150d2565' 'go golang/go f5502b774a978526436e7e00b1ddcdd37467d183'; do
+            read -r dir repo sha <<<"$spec"
+            git init "$RUNNER_TEMP/$dir"
+            git -C "$RUNNER_TEMP/$dir" fetch --depth 1 "https://github.com/$repo.git" "$sha"
+            test "$(git -C "$RUNNER_TEMP/$dir" rev-parse FETCH_HEAD)" = "$sha"
+            git -C "$RUNNER_TEMP/$dir" archive --format=tar.gz -o "$root/$dir-source.tar.gz" FETCH_HEAD
+            printf '%s %s\n' "$repo" "$sha" >> "$root/upstream-revisions.txt"
+          done
+          python3 - <<'PY'
+          import hashlib,pathlib,os,urllib.request,urllib.parse
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"source"
+          files=[
+            ("github.com/moby/sys/user/@v/v0.4.1.zip","acfdb68bda18ee112adacf55e0b20752a1f5633c55fb020f2a10a9b2eeaec46a"),
+            ("github.com/moby/sys/user/@v/v0.4.1.mod","b32137c4588ee86da690b1cbdd5d6d086fb2254625893b6cb590fb2c02672cb6"),
+            ("golang.org/x/sys/@v/v0.1.0.zip","e7cbe58ed3745ba63d482fe82603119bd635f9a5dd914ed95a4c1826fdcf54a7"),
+            ("golang.org/x/sys/@v/v0.1.0.mod","f033333096fe198f3151deed93f2deba74e50bbfe7739134045bc3b7ce4a5024"),
+          ]
+          for name,expected in files:
+              with urllib.request.urlopen("https://proxy.golang.org/"+name,timeout=90) as r:
+                  if urllib.parse.urlsplit(r.geturl()).hostname not in {"proxy.golang.org","storage.googleapis.com"}: raise ValueError("Unexpected redirect")
+                  b=r.read(20_000_001)
+              if len(b)>20_000_000 or hashlib.sha256(b).hexdigest()!=expected: raise ValueError("Module integrity mismatch")
+              p=root/"go-modules"/name
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(b)
+          PY
+          cp third-party/postgresql/18.7-alpine/{Dockerfile.security-candidate,SOURCE-REFERENCES.md,aports-source-index.json,collect-source-reference.py} "$root/"
+          printf '%s\n' 'postgres@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58' 'golang@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001' > "$root/base-image-references.txt"
+          cd "$root"
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/source.sha256"
+          cp "$RUNNER_TEMP/source.sha256" SHA256SUMS
+          sha256sum -c SHA256SUMS
+          f=utu-postgresql-18.7-upstream-build-sources.tar.gz
+          tar -czf "$RUNNER_TEMP/package/$f" .
+          cd "$RUNNER_TEMP/package"
+          sha256sum "$f" > "$f.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pg-source-upstream
+          path: ${{ runner.temp }}/package/
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: [collect, upstream]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Verify all 43 records and publish source-only references
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = utu-engine/platform
+          mkdir package
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'pg-source-*' --dir package
+          mkdir combined
+          for f in package/*/*; do test -f "$f"; cp "$f" combined/; done
+          cd combined
+          test "$(find . -name '*.tar.gz' | wc -l)" -eq 5
+          sha256sum -c ./*.sha256
+          python3 - <<'PY'
+          import glob,tarfile,json
+          records=set()
+          for f in glob.glob("utu-postgresql-18.7-alpine-sources-*.tar.gz"):
+              with tarfile.open(f) as t:
+                  d=json.load(t.extractfile("./source-evidence-index.json"))
+                  assert not d["unresolved"] and d["requested"]==len(d["collected"])
+                  for r in d["collected"]:
+                      key=(r["origin"],r["version"],r["aports_commit"])
+                      assert key not in records
+                      records.add(key)
+          assert len(records)==43,len(records)
+          PY
+          tag=third-party-postgresql-18.7-alpine-source-reference
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 1; fi
+          if gh api "/repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then exit 1; fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target d5db79d5d292f8ef2c7a8e921d2baf591b97655a --prerelease --latest=false --title "PostgreSQL 18.7 Alpine candidate source reference" --notes "Source-only candidate archive set; no image or proprietary application source. Not a product release or final corresponding-source approval." ./*.tar.gz ./*.sha256
