@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Candidate-only source transform for nondeterministic GWT lambda numbering.
 
-The exact upstream blob identities are required. Preserve lambda bodies and
+The exact upstream source content SHA-256 values are required. Preserve lambda bodies and
 types; substitute explicit functional-interface adapters. Publish this script
 and resulting upstream diff with corresponding source if adopted.
 """
@@ -17,7 +17,7 @@ CONFIG = "plugins/org.eclipse.elk.core/src/org/eclipse/elk/core/LayoutConfigurat
 def load(root, path, expected):
     p = root / path
     data = p.read_bytes()
-    if hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() != expected:
+    if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError("Unexpected upstream blob: " + path)
     return p, data.decode("utf-8")
 
@@ -47,7 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("elk_root", type=Path)
     root = parser.parse_args().elk_root
-    p,s = load(root, PORT, "5fcdc73c599d126e4a03febba6323658c6965766")
+    p,s = load(root, PORT, "ff13867462e97fe9b349737ca6edb63899d0f3c9dc2143e1dd127461eb7753a1")
     for name, accessor in [("IN_EDGES", "getIncomingEdges"), ("OUT_EDGES", "getOutgoingEdges")]:
         s = once(s, f"private static final Function<LPort, Iterable<LEdge>> {name} = p -> p.{accessor}();",
                  f"private static final Function<LPort, Iterable<LEdge>> {name} = new Function<LPort, Iterable<LEdge>>() {{\n"
@@ -58,7 +58,7 @@ def main():
     if re.search(r"(?m)^\s*(?:private|public) static final .* ->",s):
         raise ValueError("Unexpected field lambda remains")
     p.write_text(s, encoding="utf-8")
-    p,s = load(root, CONFIG, "46a683a31037168437d5ce699a1258e18e2ef770")
+    p,s = load(root, CONFIG, "c9f10336a8364b1771d9e7af38ab164d92b4ec9c30166661400ec319d391c526")
     for interface, name, element in [("IPropertyHolderOptionFilter","NO_OVERWRITE_HOLDER","IPropertyHolder"),
                                      ("IOptionFilter","NO_OVERWRITE","ElkGraphElement")]:
         s = once(s,f"public static final {interface} {name} = (e, p) -> !e.hasProperty(p);",

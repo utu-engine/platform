@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "published_candidate_source_reference_pending_release_review",
+  "distinct_source_versions": 87,
+  "archives": [
+    {
+      "name": "utu-ubuntu-26.04-runtime-candidate-sources-0.tar.gz",
+      "bytes": 218229347,
+      "sha256": "c54f9921c677b34842a991efcc521cad16af048955f8d3a74ea888894f97be7b",
+      "url": "https://github.com/utu-engine/platform/releases/download/third-party-ubuntu-26.04-runtime-candidate-sources/utu-ubuntu-26.04-runtime-candidate-sources-0.tar.gz"
+    },
+    {
+      "name": "utu-ubuntu-26.04-runtime-candidate-sources-1.tar.gz",
+      "bytes": 264450398,
+      "sha256": "25d46352f4691c96835f92e0f08c939e36de340f12ed2d6a3a5cb8bd69623a03",
+      "url": "https://github.com/utu-engine/platform/releases/download/third-party-ubuntu-26.04-runtime-candidate-sources/utu-ubuntu-26.04-runtime-candidate-sources-1.tar.gz"
+    },
+    {
+      "name": "utu-ubuntu-26.04-runtime-candidate-sources-2.tar.gz",
+      "bytes": 64243126,
+      "sha256": "8a40311c087ebd8d88471649061ee850d07c897451330e1266d708cab0eedc04",
+      "url": "https://github.com/utu-engine/platform/releases/download/third-party-ubuntu-26.04-runtime-candidate-sources/utu-ubuntu-26.04-runtime-candidate-sources-2.tar.gz"
+    },
+    {
+      "name": "utu-ubuntu-26.04-runtime-candidate-sources-3.tar.gz",
+      "bytes": 65628150,
+      "sha256": "0011308d4670cc7c4af4b7784c53b5e78bf749db2bcf3f03617ba8b207cf65d8",
+      "url": "https://github.com/utu-engine/platform/releases/download/third-party-ubuntu-26.04-runtime-candidate-sources/utu-ubuntu-26.04-runtime-candidate-sources-3.tar.gz"
+    }
+  ]
+}
