@@ -28,6 +28,8 @@ The following upstream source archives were retrieved during preparation of an u
 | Babel helpers | 7.29.7 | [Package source](https://registry.npmjs.org/@babel/helpers/-/helpers-7.29.7.tgz) |
 | Browserify | 14.5.0 | [Package source](https://registry.npmjs.org/browserify/-/browserify-14.5.0.tgz) |
 
+The [component source checksum manifest](elkjs/0.12.2/component-sources.json) records the exact source archive URLs, byte lengths and SHA-256 digests verified during candidate preparation.
+
 See [ELK.js source notice](elkjs/0.12.2/SOURCE-NOTICE.md), [upstream notices](elkjs/0.12.2/UPSTREAM-LICENSE-EVIDENCE.md) and the full license texts in [LICENSES](../LICENSES/). EMF Common/Ecore sources contain EPL-1.0 notices; some Ecore files also carry Apache Software License 1.1 notices. Preserve the original file-specific notices and terms. Guava, GWT, Xtext/Xtend and generated JavaScript may contain additional component-specific terms. MELK snapshot provenance and generated-code correspondence remain under review.
 
 ## Operating system and database components
