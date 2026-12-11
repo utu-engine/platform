@@ -7,3 +7,7 @@ The [source transformation](prepare_elk_stable_adapters.py) applies only to two 
 The historical MELK snapshot is not claimed to have been reproduced. This experiment uses a fixed MELK 0.12.0 build configuration. Final embedded-component inventory, source completeness, release-digest linkage and applicable licensing review remain required. No proprietary UTU application source is provided or required by this candidate record.
 
 Source and licensing inquiries: support@utu-engine.com.
+
+## Source archive and dependency correction
+
+[Source-only candidate archive](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-reproducible-candidate-sources), SHA-256 `b88437d0c6a53a2e6f55d6fdf5680ff28a8476928e926684f28f65f46d57959a`. See [resolved dependency evidence](RESOLVED-DEPENDENCIES.md): Guava 33.3.0-jre requires additional matching source materials. The archive is not approved corresponding-source delivery.

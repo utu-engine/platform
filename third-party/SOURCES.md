@@ -48,3 +48,5 @@ See [the candidate PostgreSQL source references](postgresql/18.7-alpine/SOURCE-R
 ### ELK.js reproducible build candidate
 
 See the [candidate build qualification and source transformation](elkjs/0.12.2/reproducible-candidate/README.md). This is not a completed corresponding-source offer or approval to distribute the candidate.
+
+The [reproducible candidate source archive](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-reproducible-candidate-sources) is published. See the [resolved dependency correction](elkjs/0.12.2/reproducible-candidate/RESOLVED-DEPENDENCIES.md) before relying on the candidate sources. Distribution remains pending.
