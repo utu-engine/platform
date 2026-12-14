@@ -1,0 +1,75 @@
+name: Publish Ubuntu GCC 16 source-only supplement
+on:
+  push:
+    branches: [source/ubuntu-gcc16-26.04-supplement]
+    paths: ['.github/workflows/source-gcc16-supplement.yml']
+permissions:
+  contents: write
+concurrency:
+  group: source-gcc16-26-04-supplement
+  cancel-in-progress: false
+jobs:
+  source-only:
+    if: github.repository == 'utu-engine/platform' && github.event.repository.private == false && github.ref == 'refs/heads/source/ubuntu-gcc16-26.04-supplement'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: third-party-ubuntu-26.04-gcc16-source-supplement
+      VERSION: 16-20260322-1ubuntu1.1
+      PUBLIC_BASE: 0a4d6212c9de96423d7f2142f83a32edc1170743
+    steps:
+      - name: Retrieve exact Ubuntu source from authenticated APT source index
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/gcc-source"; mkdir -p "$dir"
+          docker run --rm -v "$dir:/out" -e VERSION ubuntu:26.04 sh -ec '
+            sed -i "s/^Types: deb$/Types: deb deb-src/" /etc/apt/sources.list.d/ubuntu.sources
+            apt-get update
+            cd /out
+            apt-cache showsrc gcc-16 > Sources.txt
+            apt-get source --download-only "gcc-16=$VERSION"
+          '
+          sudo chown -R "$(id -u):$(id -g)" "$dir"
+          python3 - "$dir" "$VERSION" <<'PY'
+          import hashlib,json,pathlib,re,sys
+          d=pathlib.Path(sys.argv[1]); version=sys.argv[2]
+          text=(d/"Sources.txt").read_text()
+          blocks=[s for s in text.split("\n\n") if re.search(r"^Package: gcc-16$",s,re.M) and re.search(r"^Version: "+re.escape(version)+r"$",s,re.M)]
+          assert blocks,"exact signed-index source version unavailable"
+          block=blocks[0]
+          m=re.search(r"^Checksums-Sha256:\n((?: [0-9a-f]{64} [0-9]+ [^\n]+\n?)+)",block,re.M)
+          assert m,"SHA-256 index missing"
+          entries=[]
+          for line in m.group(1).splitlines():
+              sha,size,name=line.split()
+              assert pathlib.Path(name).name==name and name.startswith("gcc-16_"),name
+              p=d/name
+              assert p.stat().st_size==int(size),name
+              h=hashlib.file_digest(p.open("rb"),"sha256").hexdigest()
+              assert h==sha,(name,h,sha)
+              entries.append({"name":name,"bytes":int(size),"sha256":sha})
+          assert entries and any(e["name"].endswith(".dsc") for e in entries)
+          assert {x.name for x in d.iterdir() if x.is_file()}=={"Sources.txt",*(e["name"] for e in entries)}
+          (d/"Sources.txt").write_text(block+"\n")
+          (d/"manifest.json").write_text(json.dumps({"source":"gcc-16","version":version,"origin":"Ubuntu authenticated APT source index","files":entries},indent=2)+"\n")
+          print(json.dumps(entries,indent=2))
+          PY
+          mkdir -p "$RUNNER_TEMP/source-release"
+          tar -C "$dir" -czf "$RUNNER_TEMP/source-release/utu-ubuntu-26.04-gcc16-source-supplement.tar.gz" .
+          cd "$RUNNER_TEMP/source-release"
+          sha256sum *.tar.gz > utu-ubuntu-26.04-gcc16-source-supplement.tar.gz.sha256
+          cat *.sha256
+          cp "$dir/manifest.json" .
+      - name: Publish only Ubuntu source archive, not a product release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api /repos/utu-engine/platform --jq .private)" = false
+          if gh release view "$TAG" --repo utu-engine/platform >/dev/null 2>&1; then
+            echo "::error::Existing source release will not be overwritten"
+            exit 1
+          fi
+          gh release create "$TAG" "$RUNNER_TEMP/source-release/"* --repo utu-engine/platform --target "$PUBLIC_BASE" --title "Ubuntu 26.04 — GCC 16 corresponding source supplement" --notes "Source-only archive of the exact upstream Ubuntu gcc-16 source package version 16-20260322-1ubuntu1.1, verified against the authenticated Ubuntu source index. Contains original source package files and checksum metadata; no UTU application code or binaries. This is not a product release or a complete release compliance statement." --prerelease --latest=false
+          gh release view "$TAG" --repo utu-engine/platform --json url,assets,isPrerelease
