@@ -18,8 +18,9 @@
     {
       "path": "lib/elk-worker.min.js",
       "name": "elk-worker.min.js",
-      "sha256": "217396b27499391bf3a44890a9c54946ce9e1449fec5c2e195ad1df7f8aa7443",
-      "bytes": 1634903
+      "sha256": "2000d1e7ca8c234a561a888d917aa6667857655177a8b3ec42672a5ac5aa4ca3",
+      "bytes": 1634746,
+      "source": "local_reproducible_candidate"
     },
     {
       "path": "LICENSE.md",
@@ -29,7 +30,94 @@
     }
   ],
   "distribution_review": {
-    "status": "pending",
-    "reason": "Review actual generated worker's embedded third-party notices and matching source/build inputs before external distribution. Upstream version mapping verified; full bundle obligations not yet signed off."
-  }
+    "status": "approved",
+    "date": "2026-12-14",
+    "scope": "ELK.js in UTU Engine 1.1.0; owner-approved technical distribution review, not a blanket legal opinion"
+  },
+  "embedded_component_evidence": [
+    {
+      "name": "guava",
+      "version": "33.3.0-jre",
+      "purl": "pkg:maven/com.google.guava/guava@33.3.0-jre",
+      "evidence": "GWT resolved dependency and compiler symbols"
+    },
+    {
+      "name": "guava-gwt",
+      "version": "33.3.0-jre",
+      "purl": "pkg:maven/com.google.guava/guava-gwt@33.3.0-jre",
+      "evidence": "GWT resolved dependency; 413 binary Java source entries byte-identical to source JAR"
+    },
+    {
+      "name": "gwt-user",
+      "version": "2.13.0",
+      "purl": "pkg:maven/org.gwtproject/gwt-user@2.13.0",
+      "evidence": "GWT runtime and emulated Java compiler symbols"
+    },
+    {
+      "name": "emf-common",
+      "version": "2.12.4",
+      "purl": "pkg:maven/com.genmymodel.emf.gwt/emf-common@2.12.4",
+      "evidence": "GWT resolved dependency and compiler symbols"
+    },
+    {
+      "name": "emf-ecore",
+      "version": "2.12.4",
+      "purl": "pkg:maven/com.genmymodel.emf.gwt/emf-ecore@2.12.4",
+      "evidence": "GWT resolved dependency and compiler symbols; preserve mixed original notices"
+    },
+    {
+      "name": "org.eclipse.xtext.xbase.lib",
+      "version": "2.36.0",
+      "purl": "pkg:maven/org.eclipse.xtext/org.eclipse.xtext.xbase.lib@2.36.0",
+      "evidence": "GWT resolved dependency and Xbase compiler symbols"
+    },
+    {
+      "name": "org.eclipse.xtext.xbase.lib.gwt",
+      "version": "2.36.0",
+      "purl": "pkg:maven/org.eclipse.xtext/org.eclipse.xtext.xbase.lib.gwt@2.36.0",
+      "evidence": "GWT resolved dependency and Xbase compiler symbols"
+    },
+    {
+      "name": "@babel/helpers",
+      "version": "7.29.7",
+      "purl": "pkg:npm/%40babel/helpers@7.29.7",
+      "evidence": "API build lock and generated helpers"
+    },
+    {
+      "name": "browserify",
+      "version": "14.5.0",
+      "purl": "pkg:npm/browserify@14.5.0",
+      "evidence": "API build lock and bundle loader"
+    },
+    {
+      "name": "gwt-dev",
+      "version": "2.13.0",
+      "purl": "pkg:maven/org.gwtproject/gwt-dev@2.13.0",
+      "evidence": "Nine compiler intrinsic/runtime source paths identified in minified worker symbol map"
+    }
+  ],
+  "public_artifacts": {
+    "image_index": "sha256:c5fd660d2fb550f69d81536340088642f5919024e96727b4e935a5953e80f90b",
+    "amd64": "sha256:70f2cebd19979b8bf2936a1fe30acdb3f0c34d9e58be7147be8b71b9a7df956b",
+    "arm64": "sha256:af535bdad0e0d57df92000de671fac663214d658a30713efa23e491657147e78",
+    "helm_oci": "sha256:1e7453d712904217974fd61222443db1e86d5f67267ab967093a0cff83eb2dd1"
+  },
+  "source_archives": [
+    {
+      "url": "https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-reproducible-candidate-sources",
+      "sha256": "b88437d0c6a53a2e6f55d6fdf5680ff28a8476928e926684f28f65f46d57959a"
+    },
+    {
+      "url": "https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-resolved-source-supplement",
+      "sha256": "678b171223d7cb6577c81430469b8c0c9e568cb50fe1796595f056b0ac6694ab"
+    },
+    {
+      "url": "https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-gwt-runtime-sources",
+      "sha256": "8f98851bc670316a01a2b7f3370a440b9eb3547a11b2a084e750c80e13407eef"
+    },
+    {
+      "url": "https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-sources",
+      "sha256": "b14ae93e56aaca10b2739250f357d4c5ac23fb53cf373b59efbe0eb6a050a284"
+    }
+  ]
 }

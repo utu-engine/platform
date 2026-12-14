@@ -2,10 +2,29 @@
 {{- fail "PostgreSQL persistence must remain enabled; refusing an ephemeral production database" -}}
 {{- end -}}
 {{- if .Values.postgresql.enabled }}
+{{- $profile := default "legacy" .Values.postgresql.releaseProfile -}}
+{{- $name := printf "%s-postgresql" (include "utu-engine.fullname" .) -}}
+{{- if ne $profile "legacy" -}}
+{{- fail "Only the Debian legacy PostgreSQL profile is supported; Alpine candidate retired. Do not convert existing PVCs across libc families." -}}
+{{- end -}}
+{{- if regexMatch "(?i)alpine" .Values.postgresql.image -}}
+{{- fail "Alpine PostgreSQL images are not supported for the managed Debian database; use the official Debian image." -}}
+{{- end -}}
+{{- if .Release.IsUpgrade -}}
+{{- $existing := lookup "apps/v1" "StatefulSet" .Release.Namespace $name -}}
+{{- if $existing -}}
+{{- $annotations := default dict $existing.metadata.annotations -}}
+{{- if eq (get $annotations "utu-engine.io/postgresql-release-profile") "hardened-alpine" -}}
+{{- fail "Refusing conversion of a previous Alpine database to Debian on the same PVC; restore into a new PVC." -}}
+{{- end -}}
+{{- end -}}
+{{- end }}
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: {{ include "utu-engine.fullname" . }}-postgresql
+  annotations:
+    utu-engine.io/postgresql-release-profile: {{ $profile | quote }}
   labels:
     {{- include "utu-engine.labels" . | nindent 4 }}
     app.kubernetes.io/component: postgresql
@@ -22,10 +41,26 @@ spec:
         {{- include "utu-engine.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: postgresql
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: postgresql
           image: {{ .Values.postgresql.image | quote }}
           imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+            {{- if .Values.postgresql.hardenedFilesystem }}
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+              # Official entrypoint starts as root to initialize/chown the PVC,
+              # then drops to the image-specific postgres UID via gosu.
+              add: ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETGID", "SETUID"]
+            {{- end }}
           ports:
             - name: postgresql
               containerPort: 5432
@@ -72,7 +107,21 @@ spec:
             - name: init-scripts
               mountPath: /docker-entrypoint-initdb.d
               readOnly: true
+            {{- if .Values.postgresql.hardenedFilesystem }}
+            - name: postgresql-tmp
+              mountPath: /tmp
+            - name: postgresql-socket
+              mountPath: /var/run/postgresql
+            {{- end }}
       volumes:
+        {{- if .Values.postgresql.hardenedFilesystem }}
+        - name: postgresql-tmp
+          emptyDir:
+            sizeLimit: 256Mi
+        - name: postgresql-socket
+          emptyDir:
+            sizeLimit: 32Mi
+        {{- end }}
         - name: init-scripts
           configMap:
             name: {{ include "utu-engine.fullname" . }}-postgresql-init

@@ -2,6 +2,10 @@
 
 UTU Engine is proprietary freeware. Third-party components retain their own licenses and copyright notices. Nothing in the UTU Engine EULA restricts rights independently granted by those licenses.
 
+## UTU Engine 1.1.0 — released materials
+
+The Linux AMD64 and ARM64 image and Helm chart 1.1.0 are published. See the [immutable release artifact record](releases/1.1.0.json), [ELK.js release source notice](elkjs/0.12.2/SOURCE-NOTICE.md), [exact ELK source record](../LICENSES/ELKJS-0.12.2-SOURCE-RECORD.json), [Ubuntu runtime source record](ubuntu/26.04/README.md) including the GCC 16 supplement, and [Psycopg sources](psycopg/3.3.6/README.md). The official PostgreSQL image is separately pulled, not redistributed as a UTU-derived image. Earlier candidate references below are historical.
+
 ## Release-specific materials
 
 For the exact release you received, consult [GitHub Releases](https://github.com/utu-engine/platform/releases), the notices supplied with the image, and the [third-party notices](../THIRD-PARTY-NOTICES.md). Version-specific source archives and checksums will be listed here when the corresponding release is qualified. A candidate source list is not a complete corresponding-source offer, nor proof that a component is shipped in a particular release.
@@ -13,7 +17,7 @@ If a required third-party source, build material or notice is missing, please co
 A [public upstream source reference archive](https://github.com/utu-engine/platform/releases/download/third-party-elkjs-0.12.2-sources/utu-elkjs-0.12.2-upstream-source-reference.tar.gz) and its [SHA-256 checksum](https://github.com/utu-engine/platform/releases/download/third-party-elkjs-0.12.2-sources/utu-elkjs-0.12.2-upstream-source-reference.tar.gz.sha256) are available without access to the private application repository. The archive contains unmodified upstream source materials and licenses; the prebuilt generated `lib` directory is intentionally excluded. This is a source-only reference package, not a UTU Engine product release or a complete corresponding-source offer.
 
 
-The following original upstream source archives were retrieved during preparation of an upcoming release. The two Guava 31.1-jre entries are historical reference inputs only; the independently reproduced candidate resolves both Guava and Guava GWT at 33.3.0-jre, supplied by the resolved source supplement below. The exact generated worker composition and source correspondence are still under review. This list does not describe a completed or newly published product release.
+The following original upstream source archives were retrieved during preparation of an upcoming release. The two Guava 31.1-jre entries are historical reference inputs only; the independently reproduced candidate resolves both Guava and Guava GWT at 33.3.0-jre, supplied by the resolved source supplement below. These original references are historical; for the shipped worker use the release-specific source record above.
 
 | Component | Version | Upstream source |
 | --- | --- | --- |
@@ -33,7 +37,7 @@ The following original upstream source archives were retrieved during preparatio
 
 The [component source checksum manifest](elkjs/0.12.2/component-sources.json) records the exact source archive URLs, byte lengths and SHA-256 digests verified during candidate preparation.
 
-See [ELK.js source notice](elkjs/0.12.2/SOURCE-NOTICE.md), [upstream notices](elkjs/0.12.2/UPSTREAM-LICENSE-EVIDENCE.md) and the full license texts in [LICENSES](../LICENSES/). EMF Common/Ecore sources contain EPL-1.0 notices; some Ecore files also carry Apache Software License 1.1 notices. Preserve the original file-specific notices and terms. Guava, GWT, Xtext/Xtend and generated JavaScript may contain additional component-specific terms. The original upstream worker's historical MELK snapshot provenance remains unresolved. The replacement candidate instead uses immutable MELK 0.12.0 and independently matched output bytes; final license and release review remain pending.
+See [ELK.js source notice](elkjs/0.12.2/SOURCE-NOTICE.md), [upstream notices](elkjs/0.12.2/UPSTREAM-LICENSE-EVIDENCE.md) and the full license texts in [LICENSES](../LICENSES/). EMF Common/Ecore sources contain EPL-1.0 notices; some Ecore files also carry Apache Software License 1.1 notices. Preserve the original file-specific notices and terms. Guava, GWT, Xtext/Xtend and generated JavaScript may contain additional component-specific terms. The original upstream worker's historical MELK snapshot provenance remains unresolved. The replacement candidate instead uses immutable MELK 0.12.0 and independently matched output bytes; the reproduced worker is the one shipped in 1.1.0.
 
 ## Operating system and database components
 
@@ -49,7 +53,7 @@ See [the candidate PostgreSQL source references](postgresql/18.7-alpine/SOURCE-R
 
 See the [candidate build qualification and source transformation](elkjs/0.12.2/reproducible-candidate/README.md). This is not a completed corresponding-source offer or approval to distribute the candidate.
 
-The [reproducible candidate source archive](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-reproducible-candidate-sources) is published. See the [resolved dependency correction](elkjs/0.12.2/reproducible-candidate/RESOLVED-DEPENDENCIES.md) before relying on the candidate sources. Distribution remains pending.
+The [reproducible candidate source archive](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-reproducible-candidate-sources) is published. See the [resolved dependency correction](elkjs/0.12.2/reproducible-candidate/RESOLVED-DEPENDENCIES.md) before relying on the candidate sources. These materials are associated with release 1.1.0 above.
 
 The [resolved ELK.js source supplement](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-resolved-source-supplement) includes the matching Guava 33.3.0-jre and generator 0.12.0 sources. It supplements, rather than replaces, the previous source archive.
 
@@ -57,7 +61,7 @@ The [GWT runtime source supplement](https://github.com/utu-engine/platform/relea
 
 [PostgreSQL 18.7 Alpine candidate source archive set](https://github.com/utu-engine/platform/releases/tag/third-party-postgresql-18.7-alpine-source-reference) is published. The [archive manifest](postgresql/18.7-alpine/source-archive-manifest.json) records five source-only archives with exact SHA-256 and lengths; no image has been published.
 
-[Ubuntu 26.04 internal runtime candidate source inventory](ubuntu/26.04/README.md) records 87 source-package versions, identical on both inspected architectures. Final release-specific source delivery remains under review.
+[Ubuntu 26.04 internal runtime candidate source inventory](ubuntu/26.04/README.md) records 87 source-package versions, identical on both inspected architectures. The 1.1.0 source inventory includes the exact GCC 16 supplement.
 
 [Ubuntu 26.04 runtime candidate source archives](https://github.com/utu-engine/platform/releases/tag/third-party-ubuntu-26.04-runtime-candidate-sources) are published; four archives, 87 exact source-package versions, verified against authenticated Ubuntu source indexes. See [archive manifest](ubuntu/26.04/source-archive-manifest.json).
 

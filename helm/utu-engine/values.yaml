@@ -6,7 +6,7 @@ terminationGracePeriodSeconds: 30
 
 image:
   repository: ghcr.io/utu-engine/platform
-  tag: "1.0.0"
+  tag: "1.1.0"
   # Official stable production image; never float with :latest by default.
   # With digest empty, Alembic runs inside the SAME Backend image at startup,
   # preventing migrator/backend build drift.
@@ -22,6 +22,8 @@ nameOverride: ""
 fullnameOverride: "utu-engine"
 
 runtime:
+  # Opt-in until the complete read-only runtime qualification is signed off.
+  readOnlyRootFilesystem: false
   logLevel: INFO
   # Optional external base URL used to render clickable Investigation links in notifications.
   # Example: https://utu-engine.example.com
@@ -176,7 +178,13 @@ secrets:
 postgresql:
   enabled: true
   # Official PostgreSQL 18 (PostgreSQL License); keep storage mounted at /var/lib/postgresql.
-  image: postgres:18.6
+  image: postgres:18.7-trixie
+  # Official PostgreSQL 18, Debian 13 (Trixie); patch updates stay in this family.
+  # Retain the legacy profile name for backwards compatibility with saved values.
+  # The experimental Alpine derivative is retired and cannot be enabled.
+  releaseProfile: legacy
+  # Opt-in strict filesystem/capabilities; keeps official entrypoint and PVC.
+  hardenedFilesystem: false
   database: utu-engine
   user: utu-engine
   persistence:

@@ -1,20 +1,12 @@
-# ELK.js 0.12.2 — candidate source and licensing information
+# ELK.js 0.12.2 — release 1.1.0
 
-**Status: future release candidate; distribution review pending.** This does not assert that the published UTU Engine 1.0.0 image contains ELK.js.
+ELK.js is separately licensed. UTU selects EPL-2.0 from the upstream dual-license expression; see [full upstream license](../../../LICENSES/ELKJS-EPL-2.0.md). UTU's proprietary EULA does not restrict third-party license rights. The released API retains upstream bytes; the reproduced worker incorporates modifications to Java ELK sources. Exact asset hashes, pinned source revisions, source archive checksums and public image digests are in the [manifest](manifest.json) and [source record](../../../LICENSES/ELKJS-0.12.2-SOURCE-RECORD.json).
 
-ELK.js is independently licensed. Copyright (c) 2017, 2021 Kiel University and others (API headers). UTU selects EPL-2.0 from the upstream dual-license expression. See [full upstream license](../../../LICENSES/ELKJS-EPL-2.0.md). The UTU proprietary EULA does not restrict rights under applicable third-party licenses.
+## Source availability
 
-- [Pinned ELK.js source and build scripts](https://github.com/kieler/elkjs/tree/4ef2a1def157aab8a5ba6ae0807f888c982f8f7d)
-- [ELK.js source archive](https://github.com/kieler/elkjs/archive/4ef2a1def157aab8a5ba6ae0807f888c982f8f7d.tar.gz)
-- [Pinned Java Eclipse ELK release source](https://github.com/eclipse-elk/elk/tree/cd287dc28adc79628ebaaee93d4e47b9e54f4622)
-- [Java ELK source archive](https://github.com/eclipse-elk/elk/archive/cd287dc28adc79628ebaaee93d4e47b9e54f4622.tar.gz)
-- [Upstream release](https://github.com/kieler/elkjs/releases/tag/0.12.2)
-- [Candidate artifact hashes](SHA256SUMS)
+- [Modified sources, patches and locked build inputs](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-reproducible-candidate-sources)
+- [Resolved dependency and generator sources](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-resolved-source-supplement)
+- [GWT runtime source supplement](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-gwt-runtime-sources)
+- [Original upstream source reference](https://github.com/utu-engine/platform/releases/tag/third-party-elkjs-0.12.2-sources)
 
-The upstream version mapping does not independently prove the precise compiled input set. Before external distribution, review embedded third-party code, complete the applicable licenses and notices, confirm corresponding source availability including relevant generator inputs, and verify actual OCI release artifacts. The candidate SBOM covers only the direct ELK.js component. Source and licensing inquiries: support@utu-engine.com.
-
-No proprietary UTU source is included here.
-
-## Additional source and license references
-
-See the [component source table](../../SOURCES.md#elkjs-0122--candidate-source-references). EMF Common and Ecore source headers identify EPL-1.0; certain Ecore files additionally carry Apache Software License 1.1 terms. Retain the file-specific copyright and license notices. See [EPL-1.0](../../../LICENSES/EPL-1.0.txt) and [Apache-1.1](../../../LICENSES/Apache-1.1.txt). Component-level review and exact generated-code correspondence are not yet complete.
+The released worker uses Guava and Guava GWT 33.3.0-jre and fixed generator source 0.12.0. Original EMF EPL-1.0 and file-specific Apache-1.1 notices, Babel, Browserify, Guava, GWT and Xtext notices accompany the image, [LICENSES](../../../LICENSES/) and source archives. Original file-specific terms remain authoritative. Source inquiries: support@utu-engine.com.

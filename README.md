@@ -17,6 +17,17 @@ UTU Engine helps SRE, DevOps and application support engineers investigate produ
 This repository provides the Helm chart, installation instructions and versioned
 release information. It does not host the UTU Engine application source code.
 
+## What's new in 1.1
+
+- **Source Code RCA:** correlate runtime failures with GitHub/GitLab change evidence and optional scoped read-only source analysis. When supported by evidence, identify a relevant revision, file and source line.
+- **Hypothesis Validation:** evaluate competing explanations, supporting and conflicting evidence, and remaining uncertainty.
+- **Application Knowledge:** reuse eligible engineer-confirmed findings as historical leads; verify them against the current incident.
+- **Investigation Feedback and Quality Analytics:** capture human assessments independently of AI conclusions.
+- **Deeper native diagnostics:** Kafka Admin API and JMX, Redis/Valkey resources, cluster-aware PostgreSQL, Argo CD extended configuration analysis and named Prometheus Entities.
+- **Human-controlled automation:** optional Telegram approval for eligible automatic investigations and retries of eligible failed steps.
+
+See [product walkthrough](https://utu-engine.com/product/), [release notes](https://docs.utu-engine.com/reference/releases) and [integration catalogue](https://utu-engine.com/integrations/). AI findings require engineer verification.
+
 ## Diagnostic coverage
 
 Examples of documented provider families (not an exhaustive list):
@@ -28,7 +39,7 @@ Examples of documented provider families (not an exhaustive list):
 | Infrastructure and hosts | Kubernetes, Linux, Windows |
 | Databases | PostgreSQL |
 | Messaging and caches | Kafka, RabbitMQ, Redis/Valkey |
-| Change and deployment metadata | GitHub, GitLab, Argo CD |
+| Changes, deployments and optional source diagnostics | GitHub, GitLab, Argo CD |
 
 See the [provider catalogue](https://docs.utu-engine.com/connections/providers), [diagnostic Tools](https://docs.utu-engine.com/tools/overview) and [backend compatibility](https://docs.utu-engine.com/connections/versions) for release-specific availability and scope.
 
@@ -42,15 +53,15 @@ See the [provider catalogue](https://docs.utu-engine.com/connections/providers),
 
 ## Distribution and installation
 
-The `1.0.0` Helm chart is available in the repository under
-[`helm/utu-engine`](helm/utu-engine). Check the [installation guide](https://docs.utu-engine.com/getting-started/installation) and [Releases](https://github.com/utu-engine/platform/releases) for version-specific instructions. Verify registry availability before installing a pinned image or OCI chart; the chart source alone does not establish registry availability.
+The `1.1.0` Helm chart is available in the repository under
+[`helm/utu-engine`](helm/utu-engine). Check the [installation guide](https://docs.utu-engine.com/getting-started/installation) and [Releases](https://github.com/utu-engine/platform/releases) for version-specific instructions. The versioned image and OCI chart are publicly available without registry authentication.
 
 | Artifact | Version-pinned reference |
 | --- | --- |
-| Docker image | `ghcr.io/utu-engine/platform:1.0.0` |
+| Docker image | `ghcr.io/utu-engine/platform:1.1.0` |
 | Latest stable alias | `ghcr.io/utu-engine/platform:latest` |
 | Helm OCI chart | `oci://ghcr.io/utu-engine/charts/utu-engine` |
-| Helm chart version | `1.0.0` |
+| Helm chart version | `1.1.0` |
 
 ## Helm chart source
 
@@ -63,15 +74,21 @@ helm lint helm/utu-engine
 helm template utu-engine helm/utu-engine --namespace utu-engine
 ```
 
-If the matching image and OCI chart are available, install with:
+Install the published version with:
 
 ```bash
 helm upgrade --install utu-engine oci://ghcr.io/utu-engine/charts/utu-engine \
-  --version 1.0.0 --namespace utu-engine --create-namespace
+  --version 1.1.0 --namespace utu-engine --create-namespace
 ```
 
-The chart is configured for `ghcr.io/utu-engine/platform:1.0.0` with
+The chart is configured for `ghcr.io/utu-engine/platform:1.1.0` with
 `IfNotPresent`, not a floating `main` or `latest` image.
+
+## Upgrade from 1.0.0
+
+Review the [upgrade notes](RELEASE_NOTES.md) and make a verified restorable backup of the existing PostgreSQL database and bootstrap Secret before upgrading. Use the existing release name and namespace, retain PVCs and encryption/authentication keys, and review any custom values. The managed PostgreSQL default changes to the official Debian-based `postgres:18.7-trixie`; do not convert an existing data directory between libc families.
+
+For a separate installation, choose a unique release name, namespace, and `fullnameOverride` (the default is `utu-engine`). Do not reuse another deployment's bootstrap Secret or database PVC.
 
 ## Configuration examples
 
@@ -80,8 +97,8 @@ See [Helm values overlays](helm/examples/README.md) for HTTPS Ingress and namesp
 ## Security and operation
 
 The official production distribution is designed to exclude the internal Test
-Tool Lab and Full Technical Audit from user-configurable options. The standard
-RCA report and redacted Technical Audit are retained.
+Tool Lab and Full Technical Audit from user-configurable options. The PDF worker is excluded. The standard
+RCA report and Partial Technical Audit remain available.
 
 The Helm chart uses Kubernetes Secrets for credentials and may deploy a
 PostgreSQL 18 StatefulSet with persistent storage. Preserve Secrets and PVCs

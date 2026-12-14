@@ -26,7 +26,7 @@
       "properties": [
         {
           "name": "utu:distribution-review",
-          "value": "pending"
+          "value": "approved"
         },
         {
           "name": "utu:license-selected",
@@ -38,11 +38,131 @@
         },
         {
           "name": "utu:sha256:elk-worker.min.js",
-          "value": "217396b27499391bf3a44890a9c54946ce9e1449fec5c2e195ad1df7f8aa7443"
+          "value": "2000d1e7ca8c234a561a888d917aa6667857655177a8b3ec42672a5ac5aa4ca3"
         },
         {
           "name": "utu:sha256:LICENSE.md",
           "value": "637e81f4a1b6b4079535c499fca05e238cf7605c1ff5b76d60d7da7ce96700c9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "guava",
+      "version": "33.3.0-jre",
+      "purl": "pkg:maven/com.google.guava/guava@33.3.0-jre",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "GWT resolved dependency and compiler symbols"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "guava-gwt",
+      "version": "33.3.0-jre",
+      "purl": "pkg:maven/com.google.guava/guava-gwt@33.3.0-jre",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "GWT resolved dependency; 413 binary Java source entries byte-identical to source JAR"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gwt-user",
+      "version": "2.13.0",
+      "purl": "pkg:maven/org.gwtproject/gwt-user@2.13.0",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "GWT runtime and emulated Java compiler symbols"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "emf-common",
+      "version": "2.12.4",
+      "purl": "pkg:maven/com.genmymodel.emf.gwt/emf-common@2.12.4",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "GWT resolved dependency and compiler symbols"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "emf-ecore",
+      "version": "2.12.4",
+      "purl": "pkg:maven/com.genmymodel.emf.gwt/emf-ecore@2.12.4",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "GWT resolved dependency and compiler symbols; preserve mixed original notices"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "org.eclipse.xtext.xbase.lib",
+      "version": "2.36.0",
+      "purl": "pkg:maven/org.eclipse.xtext/org.eclipse.xtext.xbase.lib@2.36.0",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "GWT resolved dependency and Xbase compiler symbols"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "org.eclipse.xtext.xbase.lib.gwt",
+      "version": "2.36.0",
+      "purl": "pkg:maven/org.eclipse.xtext/org.eclipse.xtext.xbase.lib.gwt@2.36.0",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "GWT resolved dependency and Xbase compiler symbols"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@babel/helpers",
+      "version": "7.29.7",
+      "purl": "pkg:npm/%40babel/helpers@7.29.7",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "API build lock and generated helpers"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "browserify",
+      "version": "14.5.0",
+      "purl": "pkg:npm/browserify@14.5.0",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "API build lock and bundle loader"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gwt-dev",
+      "version": "2.13.0",
+      "purl": "pkg:maven/org.gwtproject/gwt-dev@2.13.0",
+      "properties": [
+        {
+          "name": "utu:component-evidence",
+          "value": "Nine compiler intrinsic/runtime source paths identified in minified worker symbol map"
         }
       ]
     }

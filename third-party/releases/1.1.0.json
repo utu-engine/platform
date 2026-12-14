@@ -1,0 +1,16 @@
+{
+  "version": "1.1.0",
+  "image": "ghcr.io/utu-engine/platform:1.1.0",
+  "helm": "oci://ghcr.io/utu-engine/charts/utu-engine",
+  "public_artifacts": {
+    "image_index": "sha256:c5fd660d2fb550f69d81536340088642f5919024e96727b4e935a5953e80f90b",
+    "amd64": "sha256:70f2cebd19979b8bf2936a1fe30acdb3f0c34d9e58be7147be8b71b9a7df956b",
+    "arm64": "sha256:af535bdad0e0d57df92000de671fac663214d658a30713efa23e491657147e78",
+    "helm_oci": "sha256:1e7453d712904217974fd61222443db1e86d5f67267ab967093a0cff83eb2dd1"
+  },
+  "helm_archive_sha256": "1be6aea152b2180d5e6f4c9e992dfe542e851077aa4a4ffb65a9769773f0387d",
+  "elk_source_record": "../../LICENSES/ELKJS-0.12.2-SOURCE-RECORD.json",
+  "ubuntu_sources": "../ubuntu/26.04/README.md",
+  "psycopg_sources": "../psycopg/3.3.6/README.md",
+  "postgresql": "Official upstream postgres:18.7-trixie; no UTU-derived DB image"
+}

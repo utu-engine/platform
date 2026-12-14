@@ -1,0 +1,764 @@
+Original source-header notices from hash-verified EMF Common/Ecore 2.12.4 source JARs. Original source terms remain authoritative. Identical headers grouped by file path.
+
+Source files:
+emf-common/org/eclipse/emf/common/CommonPlugin.java
+emf-common/org/eclipse/emf/common/notify/Notification.java
+emf-common/org/eclipse/emf/common/util/ECollections.java
+emf-ecore/org/eclipse/emf/ecore/impl/EFactoryImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/ENotificationImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EStructuralFeatureImpl.java
+emf-ecore/org/eclipse/emf/ecore/plugin/EcorePlugin.java
+emf-ecore/org/eclipse/emf/ecore/util/EContentAdapter.java
+
+/**
+ * Copyright (c) 2002-2012 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/CommonPluginProperties.java
+
+/**
+ * Copyright (c) 2002-2010 Ed Merks and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   Ed Merks - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/EMFPlugin.java
+emf-common/org/eclipse/emf/common/command/AbstractCommand.java
+emf-common/org/eclipse/emf/common/command/BasicCommandStack.java
+emf-common/org/eclipse/emf/common/command/Command.java
+emf-common/org/eclipse/emf/common/command/CommandStack.java
+emf-common/org/eclipse/emf/common/command/CommandStackListener.java
+emf-common/org/eclipse/emf/common/command/CommandWrapper.java
+emf-common/org/eclipse/emf/common/command/CompoundCommand.java
+emf-common/org/eclipse/emf/common/command/IdentityCommand.java
+emf-common/org/eclipse/emf/common/command/StrictCompoundCommand.java
+emf-common/org/eclipse/emf/common/command/UnexecutableCommand.java
+emf-common/org/eclipse/emf/common/notify/Adapter.java
+emf-common/org/eclipse/emf/common/notify/AdapterFactory.java
+emf-common/org/eclipse/emf/common/notify/NotificationChain.java
+emf-common/org/eclipse/emf/common/notify/NotificationWrapper.java
+emf-common/org/eclipse/emf/common/notify/Notifier.java
+emf-common/org/eclipse/emf/common/notify/NotifyingList.java
+emf-common/org/eclipse/emf/common/notify/impl/AdapterFactoryImpl.java
+emf-common/org/eclipse/emf/common/notify/impl/AdapterImpl.java
+emf-common/org/eclipse/emf/common/notify/impl/BasicNotifierImpl.java
+emf-common/org/eclipse/emf/common/notify/impl/DelegatingNotifyingListImpl.java
+emf-common/org/eclipse/emf/common/notify/impl/NotificationChainImpl.java
+emf-common/org/eclipse/emf/common/notify/impl/NotificationImpl.java
+emf-common/org/eclipse/emf/common/notify/impl/NotifierImpl.java
+emf-common/org/eclipse/emf/common/notify/impl/NotifyingListImpl.java
+emf-common/org/eclipse/emf/common/util/AbstractEnumerator.java
+emf-common/org/eclipse/emf/common/util/AbstractTreeIterator.java
+emf-common/org/eclipse/emf/common/util/DelegatingEList.java
+emf-common/org/eclipse/emf/common/util/DelegatingResourceLocator.java
+emf-common/org/eclipse/emf/common/util/EList.java
+emf-common/org/eclipse/emf/common/util/EMap.java
+emf-common/org/eclipse/emf/common/util/Enumerator.java
+emf-common/org/eclipse/emf/common/util/Logger.java
+emf-common/org/eclipse/emf/common/util/ResourceLocator.java
+emf-common/org/eclipse/emf/common/util/TreeIterator.java
+emf-common/org/eclipse/emf/common/util/URI.java
+emf-common/org/eclipse/emf/common/util/UniqueEList.java
+emf-common/org/eclipse/emf/common/util/WrappedException.java
+emf-ecore/org/eclipse/emf/ecore/EAttribute.java
+emf-ecore/org/eclipse/emf/ecore/EClass.java
+emf-ecore/org/eclipse/emf/ecore/EClassifier.java
+emf-ecore/org/eclipse/emf/ecore/EDataType.java
+emf-ecore/org/eclipse/emf/ecore/EEnum.java
+emf-ecore/org/eclipse/emf/ecore/EEnumLiteral.java
+emf-ecore/org/eclipse/emf/ecore/EFactory.java
+emf-ecore/org/eclipse/emf/ecore/EModelElement.java
+emf-ecore/org/eclipse/emf/ecore/ENamedElement.java
+emf-ecore/org/eclipse/emf/ecore/EPackage.java
+emf-ecore/org/eclipse/emf/ecore/EParameter.java
+emf-ecore/org/eclipse/emf/ecore/EReference.java
+emf-ecore/org/eclipse/emf/ecore/EStructuralFeature.java
+emf-ecore/org/eclipse/emf/ecore/ETypedElement.java
+emf-ecore/org/eclipse/emf/ecore/EcoreFactory.java
+emf-ecore/org/eclipse/emf/ecore/impl/DynamicEObjectImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EAttributeImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EClassImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EClassifierImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EDataTypeImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EEnumImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EEnumLiteralImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EModelElementImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/ENamedElementImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EObjectImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EPackageImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EPackageRegistryImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EParameterImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EReferenceImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EStoreEObjectImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/ESuperAdapter.java
+emf-ecore/org/eclipse/emf/ecore/plugin/EcorePluginProperties.java
+
+/**
+ * Copyright (c) 2002-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/command/AbortExecutionException.java
+emf-ecore/org/eclipse/emf/ecore/util/BasicSettingDelegate.java
+
+/**
+ * Copyright (c) 2008-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/notify/impl/SingletonAdapterImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/FlatEObjectImpl.java
+
+/**
+ * Copyright (c) 2006-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/util/AbstractEList.java
+
+/**
+ * Copyright (c) 2009-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/util/Array.java
+emf-common/org/eclipse/emf/common/util/Callback.java
+emf-common/org/eclipse/emf/common/util/InvocationTargetException.java
+emf-ecore/org/eclipse/emf/ecore/impl/BasicEObjectImpl_CustomFieldSerializer.java
+emf-ecore/org/eclipse/emf/ecore/resource/URIService.java
+emf-ecore/org/eclipse/emf/ecore/resource/URIServiceAsync.java
+emf-ecore/org/eclipse/emf/server/ecore/resource/URIServiceImpl.java
+
+/**
+ * Copyright (c) 2010 Ed Merks and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   Ed Merks - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/util/ArrayDelegatingEList.java
+
+/**
+ * Copyright (c) 2009-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/util/BasicDiagnostic.java
+emf-common/org/eclipse/emf/common/util/Diagnostic.java
+emf-common/org/eclipse/emf/common/util/DiagnosticChain.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/util/XMLTypeUtil.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/util/XMLTypeValidator.java
+
+/**
+ * Copyright (c) 2004-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/util/BasicEList.java
+
+/**
+ * Copyright (c) 2002-2009 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/util/BasicEMap.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/ExtensibleURIConverterImpl.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/ResourceImpl.java
+emf-ecore/org/eclipse/emf/ecore/util/DelegatingEcoreEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EcoreEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EcoreUtil.java
+
+/**
+ * Copyright (c) 2002-2012 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/util/BasicMonitor.java
+
+/**
+ * Copyright (c) 2005-2012 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/util/DiagnosticException.java
+emf-common/org/eclipse/emf/common/util/Monitor.java
+emf-ecore/org/eclipse/emf/ecore/util/BasicInternalEList.java
+emf-ecore/org/eclipse/emf/ecore/xml/namespace/util/XMLNamespaceValidator.java
+
+/**
+ * Copyright (c) 2005-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-common/org/eclipse/emf/common/util/Reflect.java
+emf-ecore/org/eclipse/emf/ecore/resource/URIServiceCallback.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/LocalURIHandlerImpl.java
+emf-ecore/org/eclipse/emf/server/ecore/resource/DatastoreURIHandlerImpl.java
+
+/**
+ * Copyright (c) 2010-2011 Ed Merks and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   Ed Merks - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/EAnnotation.java
+emf-ecore/org/eclipse/emf/ecore/InternalEObject.java
+emf-ecore/org/eclipse/emf/ecore/impl/EAnnotationImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EStringToStringMapEntryImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/ETypedElementImpl.java
+emf-ecore/org/eclipse/emf/ecore/resource/ResourceSet.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/ResourceFactoryImpl.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/ResourceFactoryRegistryImpl.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/ResourceSetImpl.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/URIMappingRegistryImpl.java
+emf-ecore/org/eclipse/emf/ecore/util/ECrossReferenceEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EDataTypeEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EDataTypeUniqueEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EObjectContainmentEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EObjectContainmentWithInverseEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EObjectEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EObjectResolvingEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EObjectWithInverseEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EObjectWithInverseResolvingEList.java
+emf-ecore/org/eclipse/emf/ecore/util/EcoreAdapterFactory.java
+emf-ecore/org/eclipse/emf/ecore/util/EcoreEMap.java
+emf-ecore/org/eclipse/emf/ecore/util/EcoreSwitch.java
+emf-ecore/org/eclipse/emf/ecore/util/InternalEList.java
+
+/**
+ * Copyright (c) 2002-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/EGenericType.java
+emf-ecore/org/eclipse/emf/ecore/ETypeParameter.java
+emf-ecore/org/eclipse/emf/ecore/impl/EGenericTypeImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/ETypeParameterImpl.java
+
+/**
+ * Copyright (c) 2006-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/EObject.java
+emf-ecore/org/eclipse/emf/ecore/EOperation.java
+emf-ecore/org/eclipse/emf/ecore/EcorePackage.java
+emf-ecore/org/eclipse/emf/ecore/impl/EOperationImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EcoreFactoryImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EcorePackageImpl.java
+
+/**
+ * Copyright (c) 2002-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   IBM - Initial API and implementation
+ *   Christian Damus (Zeligsoft) - 255469
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/EValidator.java
+emf-ecore/org/eclipse/emf/ecore/impl/DynamicEStoreEObjectImpl.java
+emf-ecore/org/eclipse/emf/ecore/impl/EValidatorRegistryImpl.java
+emf-ecore/org/eclipse/emf/ecore/util/Diagnostician.java
+emf-ecore/org/eclipse/emf/ecore/util/EObjectValidator.java
+
+/**
+ * Copyright (c) 2004-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/impl/BasicEObjectImpl.java
+
+/**
+ * Copyright (c) 2002-2012 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   IBM - Initial API and implementation
+ *   Christian Damus (Zeligsoft) - 255469
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/impl/MinimalEObjectImpl.java
+
+/**
+ * Copyright (c) 2009-2010 Ed Merks and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   Ed Merks - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/impl/ValidationDelegateRegistryImpl.java
+
+/**
+ * Copyright (c) 2009-2010 Kenn Hussey and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   Kenn Hussey - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/resource/ContentHandler.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/ContentHandlerImpl.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/PlatformResourceURIHandlerImpl.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/URIHandlerImpl.java
+emf-ecore/org/eclipse/emf/server/ecore/resource/URIHandlerImpl.java
+
+/**
+ * Copyright (c) 2007-2011 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/resource/Resource.java
+emf-ecore/org/eclipse/emf/ecore/resource/URIConverter.java
+
+/**
+ * Copyright (c) 2002-2011 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/resource/URIHandler.java
+emf-ecore/org/eclipse/emf/ecore/resource/impl/BinaryResourceImpl.java
+
+/**
+ * Copyright (c) 2007-2012 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/resource/impl/ContentHandlerRegistryImpl.java
+emf-ecore/org/eclipse/emf/ecore/util/AbstractSequentialInternalEList.java
+emf-ecore/org/eclipse/emf/ecore/util/DelegatingNotifyingInternalEListImpl.java
+emf-ecore/org/eclipse/emf/ecore/util/NotifyingInternalEListImpl.java
+
+/**
+ * Copyright (c) 2007-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/util/BasicExtendedMetaData.java
+emf-ecore/org/eclipse/emf/ecore/util/BasicFeatureMap.java
+emf-ecore/org/eclipse/emf/ecore/util/DelegatingFeatureMap.java
+emf-ecore/org/eclipse/emf/ecore/util/ExtendedMetaData.java
+emf-ecore/org/eclipse/emf/ecore/util/FeatureMap.java
+emf-ecore/org/eclipse/emf/ecore/util/FeatureMapUtil.java
+emf-ecore/org/eclipse/emf/ecore/xml/namespace/SpaceType.java
+emf-ecore/org/eclipse/emf/ecore/xml/namespace/XMLNamespaceDocumentRoot.java
+emf-ecore/org/eclipse/emf/ecore/xml/namespace/XMLNamespaceFactory.java
+emf-ecore/org/eclipse/emf/ecore/xml/namespace/XMLNamespacePackage.java
+emf-ecore/org/eclipse/emf/ecore/xml/namespace/impl/XMLNamespaceDocumentRootImpl.java
+emf-ecore/org/eclipse/emf/ecore/xml/namespace/impl/XMLNamespaceFactoryImpl.java
+emf-ecore/org/eclipse/emf/ecore/xml/namespace/impl/XMLNamespacePackageImpl.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/AnyType.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/InvalidDatatypeValueException.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/SimpleAnyType.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/XMLTypeDocumentRoot.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/XMLTypeFactory.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/XMLTypePackage.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/impl/AnyTypeImpl.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/impl/SimpleAnyTypeImpl.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/impl/XMLTypeDocumentRootImpl.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/impl/XMLTypeFactoryImpl.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/impl/XMLTypePackageImpl.java
+
+/**
+ * Copyright (c) 2003-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/util/BasicInvocationDelegate.java
+
+/**
+ * Copyright (c) 2008-2010 Zeligsoft Inc. and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors:
+ *   Zeligsoft - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/util/ComposedSwitch.java
+emf-ecore/org/eclipse/emf/ecore/util/Switch.java
+
+/**
+ * Copyright (c) 2009 TIBCO Software Inc. and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   Adrian Price
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/util/EContentsEList.java
+
+/**
+ * Copyright (c) 2002-2014 IBM Corporation, itemis AG, CEA, and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ *   Ed Merks (itemis AG) - bug 433027
+ *   Christian W. Damus (CEA) - bug 433027
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/util/ECrossReferenceAdapter.java
+
+/**
+ * Copyright (c) 2005-2012 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ * 
+ * Contributors: 
+ *   IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/util/EcoreValidator.java
+
+/**
+ * Copyright (c) 2006-2012 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ *   Christian Damus (Zeligsoft) - 255469
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/xml/type/ProcessingInstruction.java
+emf-ecore/org/eclipse/emf/ecore/xml/type/impl/ProcessingInstructionImpl.java
+
+/**
+ * Copyright (c) 2006-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   Peter Nehrer and IBM - Initial API and implementation
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/xml/type/internal/DataValue.java
+
+/**
+ * Copyright (c) 2003-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ *
+ * ---------------------------------------------------------------------
+ *
+ * The Apache Software License, Version 1.1
+ *
+ *
+ * Copyright (c) 1999-2004 The Apache Software Foundation.  All rights
+ * reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in
+ *    the documentation and/or other materials provided with the
+ *    distribution.
+ *
+ * 3. The end-user documentation included with the redistribution,
+ *    if any, must include the following acknowledgment:
+ *       "This product includes software developed by the
+ *        Apache Software Foundation (http://www.apache.org/)."
+ *    Alternately, this acknowledgment may appear in the software itself,
+ *    if and wherever such third-party acknowledgments normally appear.
+ *
+ * 4. The names "Xerces" and "Apache Software Foundation" must
+ *    not be used to endorse or promote products derived from this
+ *    software without prior written permission. For written
+ *    permission, please contact apache@apache.org.
+ *
+ * 5. Products derived from this software may not be called "Apache",
+ *    nor may "Apache" appear in their name, without prior written
+ *    permission of the Apache Software Foundation.
+ *
+ * THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+ * WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ * DISCLAIMED.  IN NO EVENT SHALL THE APACHE SOFTWARE FOUNDATION OR
+ * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+ * USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+ * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ * ====================================================================
+ *
+ * This software consists of voluntary contributions made by many
+ * individuals on behalf of the Apache Software Foundation and was
+ * originally based on software copyright (c) 1999, International
+ * Business Machines, Inc., http://www.apache.org.  For more
+ * information on the Apache Software Foundation, please see
+ * <http://www.apache.org/>.
+ */
+
+Source files:
+emf-ecore/org/eclipse/emf/ecore/xml/type/internal/RegEx.java
+
+/**
+ * Copyright (c) 2004-2010 IBM Corporation and others.
+ * All rights reserved.   This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License v1.0
+ * which accompanies this distribution, and is available at
+ * http://www.eclipse.org/legal/epl-v10.html
+ *
+ * Contributors:
+ *   IBM - Initial API and implementation
+ *
+ * ---------------------------------------------------------------------
+ *
+ * The Apache Software License, Version 1.1
+ *
+ *
+ * Copyright (c) 1999-2004 The Apache Software Foundation.  All rights
+ * reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in
+ *    the documentation and/or other materials provided with the
+ *    distribution.
+ *
+ * 3. The end-user documentation included with the redistribution,
+ *    if any, must include the following acknowledgment:
+ *       "This product includes software developed by the
+ *        Apache Software Foundation (http://www.apache.org/)."
+ *    Alternately, this acknowledgment may appear in the software itself,
+ *    if and wherever such third-party acknowledgments normally appear.
+ *
+ * 4. The names "Xerces" and "Apache Software Foundation" must
+ *    not be used to endorse or promote products derived from this
+ *    software without prior written permission. For written
+ *    permission, please contact apache@apache.org.
+ *
+ * 5. Products derived from this software may not be called "Apache",
+ *    nor may "Apache" appear in their name, without prior written
+ *    permission of the Apache Software Foundation.
+ *
+ * THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+ * WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ * DISCLAIMED.  IN NO EVENT SHALL THE APACHE SOFTWARE FOUNDATION OR
+ * ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+ * USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+ * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ * ====================================================================
+ *
+ * This software consists of voluntary contributions made by many
+ * individuals on behalf of the Apache Software Foundation and was
+ * originally based on software copyright (c) 1999-2003, International
+ * Business Machines, Inc., http://www.apache.org.  For more
+ * information on the Apache Software Foundation, please see
+ * <http://www.apache.org/>.
+ */
+

@@ -1,4 +1,4 @@
-{{- if or (hasKey (default dict .Values.testingLab) "enabled") (hasKey (default dict .Values.internal) "fullTechnicalAudit") -}}
+{{- if or (hasKey (default dict .Values.testingLab) "enabled") (hasKey (default dict .Values.internal) "fullTechnicalAudit") (hasKey (default dict .Values.internal) "pdfWorkerResources") -}}
 {{- fail "Internal capabilities cannot be configured in the public UTU Engine chart" -}}
 {{- end }}
 {{- if ne (int .Values.replicaCount) 1 }}
@@ -42,6 +42,10 @@ spec:
     spec:
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       serviceAccountName: {{ include "utu-engine.serviceAccountName" . }}
+      securityContext:
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
@@ -53,6 +57,7 @@ spec:
       initContainers:
         - name: migrate
           securityContext:
+            readOnlyRootFilesystem: {{ .Values.runtime.readOnlyRootFilesystem }}
             runAsNonRoot: true
             runAsUser: 10001
             runAsGroup: 10001
@@ -63,6 +68,11 @@ spec:
               type: RuntimeDefault
           image: {{ include "utu-engine.image" . | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          volumeMounts:
+            - name: runtime-tmp
+              mountPath: /tmp
+            - name: runtime-home
+              mountPath: /home/utu
           command:
             - /bin/sh
             - -ec
@@ -107,6 +117,7 @@ spec:
       containers:
         - name: utu-engine
           securityContext:
+            readOnlyRootFilesystem: {{ .Values.runtime.readOnlyRootFilesystem }}
             runAsNonRoot: true
             runAsUser: 10001
             runAsGroup: 10001
@@ -225,6 +236,18 @@ spec:
             failureThreshold: {{ .Values.probes.liveness.failureThreshold }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: runtime-tmp
+              mountPath: /tmp
+            - name: runtime-home
+              mountPath: /home/utu
+      volumes:
+        - name: runtime-tmp
+          emptyDir:
+            sizeLimit: 512Mi
+        - name: runtime-home
+          emptyDir:
+            sizeLimit: 128Mi
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
