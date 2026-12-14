@@ -1,0 +1,76 @@
+name: Discord stable product release
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-product-release-${{ github.event.release.id }}
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    if: github.repository == 'utu-engine/platform' && github.event.release.draft == false && github.event.release.prerelease == false && startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Send only an official stable product release
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_STABLE_RELEASE_WEBHOOK }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+              event = json.load(f)
+          release = event.get("release", {})
+          tag = release.get("tag_name", "")
+          stable = re.fullmatch(r"v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", tag)
+          if (event.get("action") != "published"
+              or event.get("repository", {}).get("full_name") != "utu-engine/platform"
+              or release.get("draft") is not False
+              or release.get("prerelease") is not False
+              or not stable):
+              print("Not a stable UTU Engine product release; no Discord notification.")
+              raise SystemExit(0)
+
+          endpoint = os.environ.get("DISCORD_WEBHOOK", "")
+          if not endpoint:
+              raise SystemExit("DISCORD_STABLE_RELEASE_WEBHOOK is not configured; nothing sent.")
+          url = urllib.parse.urlsplit(endpoint)
+          if (url.scheme != "https" or url.netloc not in {"discord.com", "discordapp.com"}
+              or not re.fullmatch(r"/api/webhooks/[0-9]+/[A-Za-z0-9_.-]+", url.path)
+              or url.query or url.fragment):
+              raise SystemExit("Invalid Discord webhook URL; nothing sent.")
+
+          link = "https://github.com/utu-engine/platform/releases/tag/" + tag
+          payload = {
+              "content": "## UTU Engine " + tag + " — Stable Release\n"
+                         + "The new stable version is now available.\n\n"
+                         + "**Release notes:** " + link + "\n"
+                         + "**Documentation:** https://docs.utu-engine.com/",
+              "allowed_mentions": {"parse": []},
+          }
+          req = urllib.request.Request(
+              endpoint, data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json", "User-Agent": "UTU-Engine-Release-Notification/1"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  if response.status not in (200, 204):
+                      raise SystemExit("Discord returned an unexpected response; check the channel before retrying.")
+          except urllib.error.HTTPError as exc:
+              raise SystemExit("Discord HTTP status " + str(exc.code) + "; check channel before retrying.") from None
+          except Exception:
+              raise SystemExit("Discord delivery could not be confirmed; check channel before retrying.") from None
+          print("Stable release announcement delivered: " + tag)
+          PY
