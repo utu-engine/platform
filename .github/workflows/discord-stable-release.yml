@@ -2,17 +2,21 @@ name: Discord stable product release
 on:
   release:
     types: [published]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/discord-stable-release.yml']
 
 permissions:
   contents: read
 
 concurrency:
-  group: discord-product-release-${{ github.event.release.id }}
+  group: discord-product-release-${{ github.event.release.id || github.run_id }}
   cancel-in-progress: false
 
 jobs:
   announce:
-    if: github.repository == 'utu-engine/platform' && github.event.release.draft == false && github.event.release.prerelease == false && startsWith(github.event.release.tag_name, 'v')
+    if: github.event_name == 'release' && github.repository == 'utu-engine/platform' && github.event.release.draft == false && github.event.release.prerelease == false && startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -73,4 +77,34 @@ jobs:
           except Exception:
               raise SystemExit("Discord delivery could not be confirmed; check channel before retrying.") from None
           print("Stable release announcement delivered: " + tag)
+          PY
+  verify:
+    if: github.repository == 'utu-engine/platform' && github.event_name != 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify existing Discord webhook without posting
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_STABLE_RELEASE_WEBHOOK }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.parse, urllib.request, urllib.error
+          endpoint = os.environ.get("DISCORD_WEBHOOK", "")
+          url = urllib.parse.urlsplit(endpoint)
+          if (url.scheme != "https" or url.netloc not in {"discord.com", "discordapp.com"}
+              or not re.fullmatch(r"/api/webhooks/[0-9]+/[A-Za-z0-9_.-]+", url.path)
+              or url.query or url.fragment):
+              raise SystemExit("Missing or invalid webhook secret. No messages sent.")
+          req = urllib.request.Request(endpoint, headers={"User-Agent":"UTU-Engine-Release-Notification/1"}, method="GET")
+          try:
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  info = json.load(response)
+                  if response.status != 200 or not info.get("channel_id") or info.get("type") != 1:
+                      raise SystemExit("Unexpected webhook response; no messages sent.")
+          except urllib.error.HTTPError as exc:
+              raise SystemExit("Discord returned HTTP " + str(exc.code) + "; no messages sent.") from None
+          except Exception:
+              raise SystemExit("Could not confirm webhook access; no messages sent.") from None
+          print("Existing Discord incoming webhook verified via GET. No messages sent.")
           PY
