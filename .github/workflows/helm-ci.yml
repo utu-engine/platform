@@ -24,8 +24,9 @@ jobs:
           set -euo pipefail
           helm lint helm/utu-engine
           helm template utu-engine helm/utu-engine -n utu-engine > /tmp/utu.yaml
-          grep -q 'ghcr.io/utu-engine/platform:1.0.0' /tmp/utu.yaml
-          ! grep -E 'TOOL_TESTING_LAB_ENABLED|UTU_FULL_TECHNICAL_AUDIT' /tmp/utu.yaml
+          grep -q 'ghcr.io/utu-engine/platform:1.1.0' /tmp/utu.yaml
+          grep -q 'postgres:18.7-trixie' /tmp/utu.yaml
+          ! grep -E 'TOOL_TESTING_LAB_ENABLED|UTU_FULL_TECHNICAL_AUDIT|UTU_PDF_WORKER_URL|pdf-worker' /tmp/utu.yaml
       - name: Validate documented values overlays
         run: |
           set -euo pipefail
